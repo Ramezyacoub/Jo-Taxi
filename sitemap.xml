@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://jotaxihurghada.com/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://jotaxihurghada.com/assets/images/hero-hurghada-taxi.jpg</image:loc>
+      <image:title>Jo Taxi Hurghada Private Airport Transfers and Tourist Taxi</image:title>
+      <image:caption>Modern air-conditioned Jo Taxi sedan along the Hurghada Red Sea coast</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://jotaxihurghada.com/assets/images/service-airport-hrg.jpg</image:loc>
+      <image:title>Hurghada International Airport HRG Meet and Greet Transfer</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jotaxihurghada.com/assets/images/service-hotel-resort.jpg</image:loc>
+      <image:title>Hurghada Hotel and Luxury Resort Taxi Pickups</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://jotaxihurghada.com/assets/images/service-city-tour.jpg</image:loc>
+      <image:title>Hurghada Marina Private Hire and City Tours</image:title>
+    </image:image>
+  </url>
+</urlset>

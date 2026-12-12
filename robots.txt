@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update the domain below once your live custom domain is connected
+Sitemap: https://jotaxihurghada.com/sitemap.xml
