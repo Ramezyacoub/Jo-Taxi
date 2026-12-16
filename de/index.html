@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
   <!-- Primary German SEO Meta Tags -->
   <title>Jo Taxi Hurghada | Flughafentransfer Hurghada (HRG), Hotelabholung &amp; Privatfahrten</title>
@@ -73,8 +73,17 @@
   <link
     rel="preload"
     as="image"
+    href="../assets/images/hero-hurghada-taxi-mobile.webp"
+    type="image/webp"
+    media="(max-width: 979px)"
+    fetchpriority="high"
+  />
+  <link
+    rel="preload"
+    as="image"
     href="../assets/images/hero-hurghada-taxi.webp"
     type="image/webp"
+    media="(min-width: 980px)"
     fetchpriority="high"
   />
 
@@ -441,6 +450,8 @@
     <section id="top" class="hero" aria-labelledby="hero-heading">
       <div class="hero-bg" aria-hidden="true">
         <picture>
+          <source media="(max-width: 979px)" srcset="../assets/images/hero-hurghada-taxi-mobile.webp" type="image/webp" />
+          <source media="(max-width: 979px)" srcset="../assets/images/hero-hurghada-taxi-mobile.jpg" type="image/jpeg" />
           <source srcset="../assets/images/hero-hurghada-taxi.webp" type="image/webp" />
           <img
             src="../assets/images/hero-hurghada-taxi.jpg"
