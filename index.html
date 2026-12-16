@@ -24,13 +24,19 @@
   <meta name="geo.position" content="27.2579;33.8116" />
   <meta name="ICBM" content="27.2579, 33.8116" />
 
-  <!-- Canonical URL (update when custom domain goes live) -->
+  <!-- Canonical & Multilingual Hreflang (SEO) -->
   <link rel="canonical" href="https://jotaxihurghada.com/" />
+  <link rel="alternate" hreflang="en" href="https://jotaxihurghada.com/" />
+  <link rel="alternate" hreflang="de" href="https://jotaxihurghada.com/de/" />
+  <link rel="alternate" hreflang="ru" href="https://jotaxihurghada.com/ru/" />
+  <link rel="alternate" hreflang="x-default" href="https://jotaxihurghada.com/" />
 
   <!-- Open Graph / Facebook / WhatsApp Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Jo Taxi Hurghada" />
   <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="de_DE" />
+  <meta property="og:locale:alternate" content="ru_RU" />
   <meta property="og:url" content="https://jotaxihurghada.com/" />
   <meta property="og:title" content="Jo Taxi Hurghada — Reliable Airport (HRG) Transfers &amp; Private Taxi" />
   <meta
@@ -137,7 +143,7 @@
             "@type": "ContactPoint",
             "telephone": "+201113400175",
             "contactType": "reservations",
-            "availableLanguage": ["English", "Arabic"],
+            "availableLanguage": ["English", "German", "Russian", "Arabic"],
             "areaServed": "EG"
           },
           "sameAs": [
@@ -293,6 +299,42 @@
       </nav>
 
       <div class="header-actions">
+        <div class="lang-switcher">
+          <button
+            type="button"
+            id="langToggle"
+            class="lang-toggle"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="langMenu"
+            aria-label="Change language"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span>EN</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div id="langMenu" class="lang-menu" role="menu" aria-label="Language selector">
+            <a href="index.html" hreflang="en" lang="en" data-lang-choice="en" class="lang-option is-active" role="menuitem" aria-current="page">
+              <span>English</span>
+              <span class="lang-code">EN</span>
+            </a>
+            <a href="de/index.html" hreflang="de" lang="de" data-lang-choice="de" class="lang-option" role="menuitem">
+              <span>Deutsch</span>
+              <span class="lang-code">DE</span>
+            </a>
+            <a href="ru/index.html" hreflang="ru" lang="ru" data-lang-choice="ru" class="lang-option" role="menuitem">
+              <span>Русский</span>
+              <span class="lang-code">RU</span>
+            </a>
+          </div>
+        </div>
+
         <div class="header-socials" aria-label="Social Media">
           <a
             href="https://www.facebook.com/profile.php?id=61596650056994"
@@ -362,6 +404,11 @@
           <a href="#faq">FAQ</a>
         </nav>
         <div class="mobile-menu-footer">
+          <div class="mobile-lang-row" aria-label="Language selector">
+            <a href="index.html" hreflang="en" lang="en" data-lang-choice="en" class="mobile-lang-pill is-active" aria-current="page">EN</a>
+            <a href="de/index.html" hreflang="de" lang="de" data-lang-choice="de" class="mobile-lang-pill">DE</a>
+            <a href="ru/index.html" hreflang="ru" lang="ru" data-lang-choice="ru" class="mobile-lang-pill">RU</a>
+          </div>
           <a
             href="https://wa.me/201113400175?text=Hello%20Jo%20Taxi!%20I%20would%20like%20to%20book%20a%20ride%20in%20Hurghada."
             target="_blank"
@@ -494,6 +541,7 @@
                 class="service-tab is-active"
                 role="tab"
                 aria-selected="true"
+                data-service-key="airport"
                 data-service="Hurghada Airport (HRG) Transfer"
               >
                 Airport (HRG)
@@ -503,6 +551,7 @@
                 class="service-tab"
                 role="tab"
                 aria-selected="false"
+                data-service-key="hotel"
                 data-service="Hotel &amp; Resort Pickup"
               >
                 Hotel Pickup
@@ -512,6 +561,7 @@
                 class="service-tab"
                 role="tab"
                 aria-selected="false"
+                data-service-key="tour"
                 data-service="Private Hire &amp; City Tour"
               >
                 City Tour

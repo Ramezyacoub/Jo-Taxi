@@ -1,12 +1,150 @@
 /* ==========================================================================
-   Jo Taxi Hurghada — Interactive WhatsApp Booking & UI Controller
+   Jo Taxi Hurghada — Multilingual IP Detection, Language Switcher & Booking
    ========================================================================== */
 (function () {
   "use strict";
 
   const WHATSAPP_NUMBER = "201113400175";
+  const LANG_STORAGE_KEY = "jotaxi_preferred_lang";
+  const GEO_CHECKED_KEY = "jotaxi_geo_checked";
+  const PAGE_LANG = (document.documentElement.lang || "en")
+    .slice(0, 2)
+    .toLowerCase();
 
-  // Mobile Menu Toggle
+  // --------------------------------------------------------------------------
+  // 1. SEO-Safe Country-IP Auto-Language Detection (DE -> German, RU -> Russian)
+  //    - Skips search engine crawlers/bots so every locale indexes cleanly
+  //    - Respects explicit manual selection saved in localStorage
+  //    - Runs once per session on the default English entry page
+  // --------------------------------------------------------------------------
+  const BOT_REGEX =
+    /bot|crawler|spider|slurp|googlebot|bingbot|yandex|baiduspider|duckduckbot|facebookexternalhit|twitterbot|whatsapp|linkedinbot|embedly|quora|pinterest|lighthouse|pagespeed/i;
+
+  function resolveLocaleUrl(targetLang) {
+    const isFileProtocol = window.location.protocol === "file:";
+    const path = window.location.pathname;
+    const isSubLocale = /\/(de|ru)(\/index\.html|\/)?$/i.test(path);
+
+    if (targetLang === "en") {
+      if (isFileProtocol) return isSubLocale ? "../index.html" : "index.html";
+      return isSubLocale ? "../" : "./";
+    }
+    if (isFileProtocol) {
+      return isSubLocale
+        ? `../${targetLang}/index.html`
+        : `${targetLang}/index.html`;
+    }
+    return isSubLocale ? `../${targetLang}/` : `${targetLang}/`;
+  }
+
+  async function detectCountryCode() {
+    const endpoints = [
+      {
+        url: "https://api.country.is/",
+        extract: (d) => d && d.country,
+      },
+      {
+        url: "https://ipwho.is/?fields=country_code",
+        extract: (d) => d && d.country_code,
+      },
+    ];
+
+    for (const ep of endpoints) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 2200);
+      try {
+        const res = await fetch(ep.url, {
+          signal: controller.signal,
+          cache: "no-store",
+        });
+        clearTimeout(timer);
+        if (!res.ok) continue;
+        const data = await res.json();
+        const code = String(ep.extract(data) || "").toUpperCase();
+        if (code.length === 2) return code;
+      } catch (_) {
+        clearTimeout(timer);
+      }
+    }
+    return null;
+  }
+
+  function runAutoGeoLanguage() {
+    if (BOT_REGEX.test(navigator.userAgent || "")) return;
+
+    let savedLang = null;
+    let alreadyChecked = null;
+    try {
+      savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+      alreadyChecked = sessionStorage.getItem(GEO_CHECKED_KEY);
+    } catch (_) {
+      return;
+    }
+
+    // If user explicitly chose a language previously, respect it (never override)
+    if (savedLang) return;
+
+    // Only auto-detect on the default English entry page once per session
+    if (PAGE_LANG !== "en" || alreadyChecked) return;
+
+    try {
+      sessionStorage.setItem(GEO_CHECKED_KEY, "1");
+    } catch (_) {}
+
+    detectCountryCode().then((countryCode) => {
+      if (countryCode === "DE") {
+        window.location.replace(resolveLocaleUrl("de"));
+      } else if (countryCode === "RU") {
+        window.location.replace(resolveLocaleUrl("ru"));
+      }
+      // Otherwise remain on default English page
+    });
+  }
+
+  runAutoGeoLanguage();
+
+  // --------------------------------------------------------------------------
+  // 2. Language Switcher Dropdown & Preference Persistence
+  // --------------------------------------------------------------------------
+  const langToggle = document.getElementById("langToggle");
+  const langMenu = document.getElementById("langMenu");
+
+  if (langToggle && langMenu) {
+    langToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = langMenu.classList.toggle("is-open");
+      langToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!langMenu.contains(e.target) && !langToggle.contains(e.target)) {
+        langMenu.classList.remove("is-open");
+        langToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        langMenu.classList.remove("is-open");
+        langToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  document.querySelectorAll("[data-lang-choice]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const chosen = link.getAttribute("data-lang-choice");
+      if (chosen) {
+        try {
+          localStorage.setItem(LANG_STORAGE_KEY, chosen);
+        } catch (_) {}
+      }
+    });
+  });
+
+  // --------------------------------------------------------------------------
+  // 3. Mobile Navigation Drawer
+  // --------------------------------------------------------------------------
   const menuToggle = document.getElementById("menuToggle");
   const mobileMenu = document.getElementById("mobileMenu");
 
@@ -24,9 +162,130 @@
     });
   }
 
-  // Booking Widget Service Tabs & Dynamic Fields
-  const AIRPORT_NAME = "Hurghada International Airport (HRG)";
-  const AIRPORT_SERVICE = "Hurghada Airport (HRG) Transfer";
+  // --------------------------------------------------------------------------
+  // 4. Localized Booking Widget Controller (EN / DE / RU)
+  // --------------------------------------------------------------------------
+  const LOCALE_STRINGS = {
+    en: {
+      airportName: "Hurghada International Airport (HRG)",
+      airportService: "Hurghada Airport (HRG) Transfer",
+      hotelService: "Hotel & Resort Pickup",
+      tourService: "Private Hire & City Tour",
+      fromPickupLabel: "Pickup Location (Airport)",
+      fromDropoffLabel: "Drop-off Hotel / Resort",
+      toPickupLabel: "Pickup Hotel / Resort",
+      toDropoffLabel: "Drop-off Location (Airport)",
+      hotelPlaceholder: "e.g., El Gouna, Sahl Hasheesh, Makadi Bay, Hotel...",
+      hotelPickupLabel: "Pickup Hotel / Resort",
+      hotelDropoffLabel: "Drop-off Destination",
+      hotelPickupPlaceholder: "e.g., Steigenberger, Rixos, Sunrise Resort...",
+      hotelDropoffPlaceholder: "e.g., Hurghada Marina, Senzo Mall, Restaurant...",
+      tourPickupLabel: "Pickup Hotel / Address",
+      tourDropoffLabel: "Tour Route / Places to Visit",
+      tourPickupPlaceholder: "Your Hurghada hotel or address",
+      tourDropoffPlaceholder: "e.g., Half-Day Hurghada Tour / El Gouna / Marina",
+      signLabel: "Name on Pickup Sign",
+      signPlaceholder: "e.g., Mr. John Smith",
+      defaultVehicle: "1-3 Passengers (Hyundai Elantra)",
+      defaultLuggage: "1-2 Suitcases",
+      dirFromText: "Hurghada Airport (HRG) to Hotel",
+      dirToText: "Hotel to Hurghada Airport (HRG)",
+      waGreeting: "Hello Jo Taxi! I would like to book a ride in Hurghada:",
+      waService: "Service",
+      waSignName: "Name on Pickup Sign",
+      waPickup: "Pickup",
+      waDropoff: "Drop-off / Tour",
+      waDateTime: "Date & Time",
+      waAt: "at",
+      waVehicle: "Vehicle / Passengers",
+      waLuggage: "Luggage",
+      waFlight: "Flight Number",
+      waClosing: "Please confirm availability and fixed price. Thank you!",
+      waDefaultLoc: "Hurghada",
+      waTbc: "To be confirmed",
+      waFlexible: "Flexible",
+    },
+    de: {
+      airportName: "Flughafen Hurghada (HRG)",
+      airportService: "Flughafentransfer Hurghada (HRG)",
+      hotelService: "Hotel- & Resort-Abholung",
+      tourService: "Privatchauffeur & Stadtrundfahrt",
+      fromPickupLabel: "Abholort (Flughafen)",
+      fromDropoffLabel: "Zielhotel / Resort",
+      toPickupLabel: "Abholhotel / Resort",
+      toDropoffLabel: "Zielort (Flughafen)",
+      hotelPlaceholder: "z. B. El Gouna, Sahl Hasheesh, Makadi Bay, Hotel...",
+      hotelPickupLabel: "Abholhotel / Resort",
+      hotelDropoffLabel: "Zielort",
+      hotelPickupPlaceholder: "z. B. Steigenberger, Rixos, Sunrise Resort...",
+      hotelDropoffPlaceholder: "z. B. Hurghada Marina, Senzo Mall, Restaurant...",
+      tourPickupLabel: "Hotel / Abholadresse",
+      tourDropoffLabel: "Wunschroute / Sehenswürdigkeiten",
+      tourPickupPlaceholder: "Ihr Hotel oder Ihre Adresse in Hurghada",
+      tourDropoffPlaceholder: "z. B. Halbtagestour Hurghada / El Gouna / Marina",
+      signLabel: "Name auf dem Abholschild",
+      signPlaceholder: "z. B. Familie Weber",
+      defaultVehicle: "1-3 Personen (Hyundai Elantra)",
+      defaultLuggage: "1-2 Koffer",
+      dirFromText: "Flughafen Hurghada (HRG) zum Hotel",
+      dirToText: "Hotel zum Flughafen Hurghada (HRG)",
+      waGreeting: "Hallo Jo Taxi! Ich möchte eine Fahrt in Hurghada buchen:",
+      waService: "Service",
+      waSignName: "Name auf dem Abholschild",
+      waPickup: "Abholung",
+      waDropoff: "Ziel / Tour",
+      waDateTime: "Datum & Uhrzeit",
+      waAt: "um",
+      waVehicle: "Fahrzeug / Personen",
+      waLuggage: "Gepäck",
+      waFlight: "Flugnummer",
+      waClosing: "Bitte bestätigen Sie Verfügbarkeit und Festpreis. Vielen Dank!",
+      waDefaultLoc: "Hurghada",
+      waTbc: "Wird noch genannt",
+      waFlexible: "Flexibel",
+    },
+    ru: {
+      airportName: "Аэропорт Хургады (HRG)",
+      airportService: "Трансфер аэропорт Хургады (HRG)",
+      hotelService: "Трансфер из отеля",
+      tourService: "Личный водитель и экскурсии",
+      fromPickupLabel: "Место подачи (Аэропорт)",
+      fromDropoffLabel: "Отель / Пункт назначения",
+      toPickupLabel: "Отель / Адрес подачи",
+      toDropoffLabel: "Пункт назначения (Аэропорт)",
+      hotelPlaceholder: "напр., Эль-Гуна, Сахл-Хашиш, Макади-Бэй, отель...",
+      hotelPickupLabel: "Отель / Адрес подачи",
+      hotelDropoffLabel: "Куда едем",
+      hotelPickupPlaceholder: "напр., Rixos, Steigenberger, Sunrise Resort...",
+      hotelDropoffPlaceholder: "напр., Hurghada Marina, Senzo Mall, ресторан...",
+      tourPickupLabel: "Отель / Адрес в Хургаде",
+      tourDropoffLabel: "Маршрут / Места для посещения",
+      tourPickupPlaceholder: "Ваш отель или адрес в Хургаде",
+      tourDropoffPlaceholder: "напр., Обзорная по Хургаде / Эль-Гуна / Марина",
+      signLabel: "Имя для таблички встречи",
+      signPlaceholder: "напр., Алексей Иванов",
+      defaultVehicle: "1-3 пассажира (Hyundai Elantra)",
+      defaultLuggage: "1-2 чемодана",
+      dirFromText: "Аэропорт Хургады (HRG) → Отель",
+      dirToText: "Отель → Аэропорт Хургады (HRG)",
+      waGreeting: "Здравствуйте, Jo Taxi! Хочу забронировать поездку в Хургаде:",
+      waService: "Услуга",
+      waSignName: "Имя на табличке",
+      waPickup: "Откуда",
+      waDropoff: "Куда / Маршрут",
+      waDateTime: "Дата и время",
+      waAt: "в",
+      waVehicle: "Автомобиль / Пассажиры",
+      waLuggage: "Багаж",
+      waFlight: "Номер рейса",
+      waClosing: "Пожалуйста, подтвердите наличие авто и фиксированную цену. Спасибо!",
+      waDefaultLoc: "Хургада",
+      waTbc: "Уточню позже",
+      waFlexible: "По согласованию",
+    },
+  };
+
+  const T = LOCALE_STRINGS[PAGE_LANG] || LOCALE_STRINGS.en;
 
   const serviceTabs = document.querySelectorAll(".service-tab");
   const serviceTypeInput = document.getElementById("serviceType");
@@ -49,24 +308,29 @@
   const bookingForm = document.getElementById("whatsappBookingForm");
 
   const SERVICE_CONFIG = {
-    "Hurghada Airport (HRG) Transfer": {
+    airport: {
       isAirport: true,
+      label: T.airportService,
     },
-    "Hotel & Resort Pickup": {
+    hotel: {
       isAirport: false,
-      pickupLabel: "Pickup Hotel / Resort",
-      dropoffLabel: "Drop-off Destination",
-      pickupPlaceholder: "e.g., Steigenberger, Rixos, Sunrise Resort...",
-      dropoffPlaceholder: "e.g., Hurghada Marina, Senzo Mall, Restaurant...",
+      label: T.hotelService,
+      pickupLabel: T.hotelPickupLabel,
+      dropoffLabel: T.hotelDropoffLabel,
+      pickupPlaceholder: T.hotelPickupPlaceholder,
+      dropoffPlaceholder: T.hotelDropoffPlaceholder,
     },
-    "Private Hire & City Tour": {
+    tour: {
       isAirport: false,
-      pickupLabel: "Pickup Hotel / Address",
-      dropoffLabel: "Tour Route / Places to Visit",
-      pickupPlaceholder: "Your Hurghada hotel or address",
-      dropoffPlaceholder: "e.g., Half-Day Hurghada Tour / El Gouna / Marina",
+      label: T.tourService,
+      pickupLabel: T.tourPickupLabel,
+      dropoffLabel: T.tourDropoffLabel,
+      pickupPlaceholder: T.tourPickupPlaceholder,
+      dropoffPlaceholder: T.tourDropoffPlaceholder,
     },
   };
+
+  let activeServiceKey = "airport";
 
   // Set default date to today for convenience
   if (dateInput) {
@@ -92,53 +356,53 @@
     }
 
     if (normalized === "from") {
-      if (pickupLabel) pickupLabel.textContent = "Pickup Location (Airport)";
-      if (dropoffLabel) dropoffLabel.textContent = "Drop-off Hotel / Resort";
+      if (pickupLabel) pickupLabel.textContent = T.fromPickupLabel;
+      if (dropoffLabel) dropoffLabel.textContent = T.fromDropoffLabel;
       if (pickupInput) {
-        pickupInput.placeholder = AIRPORT_NAME;
-        if (!pickupInput.value || pickupInput.value === AIRPORT_NAME) {
-          pickupInput.value = AIRPORT_NAME;
+        pickupInput.placeholder = T.airportName;
+        if (!pickupInput.value || pickupInput.value === T.airportName) {
+          pickupInput.value = T.airportName;
         }
       }
       if (dropoffInput) {
-        dropoffInput.placeholder = "e.g., El Gouna, Sahl Hasheesh, Makadi Bay, Hotel...";
-        if (dropoffInput.value === AIRPORT_NAME) {
+        dropoffInput.placeholder = T.hotelPlaceholder;
+        if (dropoffInput.value === T.airportName) {
           dropoffInput.value = "";
         }
       }
-      if (signNameLabel) signNameLabel.textContent = "Name on Pickup Sign";
-      if (signNameInput) signNameInput.placeholder = "e.g., Mr. John Smith";
     } else {
-      if (pickupLabel) pickupLabel.textContent = "Pickup Hotel / Resort";
-      if (dropoffLabel) dropoffLabel.textContent = "Drop-off Location (Airport)";
+      if (pickupLabel) pickupLabel.textContent = T.toPickupLabel;
+      if (dropoffLabel) dropoffLabel.textContent = T.toDropoffLabel;
       if (pickupInput) {
-        pickupInput.placeholder = "e.g., El Gouna, Sahl Hasheesh, Makadi Bay, Hotel...";
-        if (pickupInput.value === AIRPORT_NAME) {
+        pickupInput.placeholder = T.hotelPlaceholder;
+        if (pickupInput.value === T.airportName) {
           pickupInput.value = "";
         }
       }
       if (dropoffInput) {
-        dropoffInput.placeholder = AIRPORT_NAME;
-        if (!dropoffInput.value || dropoffInput.value === AIRPORT_NAME) {
-          dropoffInput.value = AIRPORT_NAME;
+        dropoffInput.placeholder = T.airportName;
+        if (!dropoffInput.value || dropoffInput.value === T.airportName) {
+          dropoffInput.value = T.airportName;
         }
       }
-      if (signNameLabel) signNameLabel.textContent = "Name on Pickup Sign";
-      if (signNameInput) signNameInput.placeholder = "e.g., Mr. John Smith";
     }
+
+    if (signNameLabel) signNameLabel.textContent = T.signLabel;
+    if (signNameInput) signNameInput.placeholder = T.signPlaceholder;
   }
 
-  function applyServiceTab(serviceName) {
-    const cfg = SERVICE_CONFIG[serviceName];
+  function applyServiceTab(serviceKey) {
+    const cfg = SERVICE_CONFIG[serviceKey];
     if (!cfg) return;
+    activeServiceKey = serviceKey;
 
     serviceTabs.forEach((tab) => {
-      const active = tab.dataset.service === serviceName;
+      const active = tab.dataset.serviceKey === serviceKey;
       tab.classList.toggle("is-active", active);
       tab.setAttribute("aria-selected", String(active));
     });
 
-    if (serviceTypeInput) serviceTypeInput.value = serviceName;
+    if (serviceTypeInput) serviceTypeInput.value = cfg.label;
 
     const isAirport = Boolean(cfg.isAirport);
 
@@ -156,18 +420,18 @@
       if (dropoffLabel) dropoffLabel.textContent = cfg.dropoffLabel;
       if (pickupInput) {
         pickupInput.placeholder = cfg.pickupPlaceholder;
-        if (pickupInput.value === AIRPORT_NAME) pickupInput.value = "";
+        if (pickupInput.value === T.airportName) pickupInput.value = "";
       }
       if (dropoffInput) {
         dropoffInput.placeholder = cfg.dropoffPlaceholder;
-        if (dropoffInput.value === AIRPORT_NAME) dropoffInput.value = "";
+        if (dropoffInput.value === T.airportName) dropoffInput.value = "";
       }
     }
   }
 
   serviceTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
-      applyServiceTab(tab.dataset.service);
+      applyServiceTab(tab.dataset.serviceKey || "airport");
     });
   });
 
@@ -178,66 +442,48 @@
     });
   }
 
-  // Allow service/route buttons on the page to pre-fill or open WhatsApp directly
-  document.querySelectorAll("[data-prefill-service]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const targetService = btn.dataset.prefillService;
-      const targetDropoff = btn.dataset.prefillDropoff || "";
-      if (targetService && SERVICE_CONFIG[targetService]) {
-        applyServiceTab(targetService);
-        if (dropoffInput && targetDropoff) {
-          dropoffInput.value = targetDropoff;
-        }
-      }
-    });
-  });
-
   // Build formatted WhatsApp booking message on submit
   if (bookingForm) {
     bookingForm.addEventListener("submit", (e) => {
       e.preventDefault();
 
-      const service =
-        (serviceTypeInput && serviceTypeInput.value) || AIRPORT_SERVICE;
-      const isAirport = service === AIRPORT_SERVICE;
+      const isAirport = activeServiceKey === "airport";
+      const service = (serviceTypeInput && serviceTypeInput.value) || T.airportService;
       const airportDir =
         airportDirectionInput && airportDirectionInput.value === "to"
-          ? "Hotel to Hurghada Airport (HRG)"
-          : "Hurghada Airport (HRG) to Hotel";
-      const pickup =
-        (pickupInput && pickupInput.value.trim()) || "Hurghada";
-      const dropoff =
-        (dropoffInput && dropoffInput.value.trim()) || "To be confirmed";
-      const date = (dateInput && dateInput.value) || "Flexible";
-      const time = (timeInput && timeInput.value) || "Flexible";
+          ? T.dirToText
+          : T.dirFromText;
+      const pickup = (pickupInput && pickupInput.value.trim()) || T.waDefaultLoc;
+      const dropoff = (dropoffInput && dropoffInput.value.trim()) || T.waTbc;
+      const date = (dateInput && dateInput.value) || T.waFlexible;
+      const time = (timeInput && timeInput.value) || T.waFlexible;
       const passengers =
-        (passengersInput && passengersInput.value) ||
-        "1-3 Passengers (Hyundai Elantra)";
+        (passengersInput && passengersInput.value) || T.defaultVehicle;
 
       const lines = [
-        "Hello Jo Taxi! I would like to book a ride in Hurghada:",
+        T.waGreeting,
         "",
-        `Service: ${isAirport ? `${service} (${airportDir})` : service}`,
+        `${T.waService}: ${isAirport ? `${service} (${airportDir})` : service}`,
       ];
 
       if (isAirport && signNameInput && signNameInput.value.trim()) {
-        lines.push(`Name on Pickup Sign: ${signNameInput.value.trim()}`);
+        lines.push(`${T.waSignName}: ${signNameInput.value.trim()}`);
       }
 
-      lines.push(`Pickup: ${pickup}`);
-      lines.push(`Drop-off / Tour: ${dropoff}`);
-      lines.push(`Date & Time: ${date} at ${time}`);
-      lines.push(`Vehicle / Passengers: ${passengers}`);
+      lines.push(`${T.waPickup}: ${pickup}`);
+      lines.push(`${T.waDropoff}: ${dropoff}`);
+      lines.push(`${T.waDateTime}: ${date} ${T.waAt} ${time}`);
+      lines.push(`${T.waVehicle}: ${passengers}`);
 
       if (isAirport) {
-        const luggage = (luggageInput && luggageInput.value) || "1-2 Suitcases";
-        lines.push(`Luggage: ${luggage}`);
+        const luggage = (luggageInput && luggageInput.value) || T.defaultLuggage;
+        lines.push(`${T.waLuggage}: ${luggage}`);
         if (flightInput && flightInput.value.trim()) {
-          lines.push(`Flight Number: ${flightInput.value.trim()}`);
+          lines.push(`${T.waFlight}: ${flightInput.value.trim()}`);
         }
       }
 
-      lines.push("", "Please confirm availability and fixed price. Thank you!");
+      lines.push("", T.waClosing);
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
         lines.join("\n")
