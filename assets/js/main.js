@@ -34,6 +34,9 @@
   const dateInput = document.getElementById("pickupDate");
   const timeInput = document.getElementById("pickupTime");
   const passengersInput = document.getElementById("passengers");
+  const luggageInput = document.getElementById("luggageCount");
+  const signNameInput = document.getElementById("signName");
+  const signNameLabel = document.getElementById("signNameLabel");
   const bookingForm = document.getElementById("whatsappBookingForm");
 
   const SERVICE_CONFIG = {
@@ -41,18 +44,24 @@
       pickupPlaceholder: "Hurghada International Airport (HRG)",
       pickupDefault: "Hurghada International Airport (HRG)",
       dropoffPlaceholder: "e.g., Hotel name, El Gouna, Sahl Hasheesh...",
+      signLabel: "Name on Pickup Sign",
+      signPlaceholder: "e.g., Mr. John Smith",
       showFlight: true,
     },
     "Hotel & Resort Pickup": {
       pickupPlaceholder: "e.g., Steigenberger, Rixos, Sunrise Resort...",
       pickupDefault: "",
       dropoffPlaceholder: "e.g., Hurghada Marina, Senzo Mall, Restaurant...",
+      signLabel: "Guest Name",
+      signPlaceholder: "Name for driver pickup",
       showFlight: false,
     },
     "Private Hire & City Tour": {
       pickupPlaceholder: "Your Hurghada hotel or address",
       pickupDefault: "",
       dropoffPlaceholder: "e.g., Half-Day Hurghada Tour / El Gouna / Marina",
+      signLabel: "Guest Name",
+      signPlaceholder: "Name for driver pickup",
       showFlight: false,
     },
   };
@@ -103,6 +112,14 @@
     if (flightField) {
       flightField.classList.toggle("is-hidden", !cfg.showFlight);
     }
+
+    if (signNameLabel && cfg.signLabel) {
+      signNameLabel.textContent = cfg.signLabel;
+    }
+
+    if (signNameInput && cfg.signPlaceholder) {
+      signNameInput.placeholder = cfg.signPlaceholder;
+    }
   }
 
   serviceTabs.forEach((tab) => {
@@ -141,10 +158,15 @@
       const time = (timeInput && timeInput.value) || "Flexible";
       const passengers =
         (passengersInput && passengersInput.value) || "1-3 Passengers (Sedan)";
+      const luggage =
+        (luggageInput && luggageInput.value) || "1-2 Suitcases";
+      const signName =
+        (signNameInput && signNameInput.value.trim()) || "Not provided";
+      const isAirport =
+        flightField && !flightField.classList.contains("is-hidden");
+      const nameLabel = isAirport ? "Name on Pickup Sign" : "Guest Name";
       const flight =
-        flightInput &&
-        !flightField.classList.contains("is-hidden") &&
-        flightInput.value.trim()
+        flightInput && isAirport && flightInput.value.trim()
           ? `\nFlight Number: ${flightInput.value.trim()}`
           : "";
 
@@ -152,10 +174,12 @@
         "Hello Jo Taxi! I would like to book a ride in Hurghada:",
         "",
         `Service: ${service}`,
+        `${nameLabel}: ${signName}`,
         `Pickup: ${pickup}`,
         `Drop-off / Tour: ${dropoff}`,
         `Date & Time: ${date} at ${time}`,
-        `Vehicle / Passengers: ${passengers}${flight}`,
+        `Vehicle / Passengers: ${passengers}`,
+        `Luggage: ${luggage}${flight}`,
         "",
         "Please confirm availability and fixed price. Thank you!",
       ].join("\n");

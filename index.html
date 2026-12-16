@@ -581,6 +581,30 @@
                     <option value="8+ Passengers (Group Van)">8+ Pax (Group Van)</option>
                   </select>
                 </div>
+                <div class="field">
+                  <label for="luggageCount">Luggage / Suitcases</label>
+                  <select id="luggageCount" name="luggage">
+                    <option value="Hand luggage only">Hand luggage only</option>
+                    <option value="1-2 Suitcases" selected>1–2 Suitcases</option>
+                    <option value="3-4 Suitcases">3–4 Suitcases</option>
+                    <option value="5-6 Suitcases">5–6 Suitcases</option>
+                    <option value="7+ Suitcases / Sports Gear">7+ Bags / Sports Gear</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row form-row-2 form-row-adaptive">
+                <div class="field">
+                  <label id="signNameLabel" for="signName">Name on Pickup Sign</label>
+                  <input
+                    id="signName"
+                    name="signName"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="e.g., Mr. John Smith"
+                    required
+                  />
+                </div>
                 <div id="flightField" class="field">
                   <label for="flightNumber">Flight No. (Optional)</label>
                   <input id="flightNumber" name="flight" type="text" placeholder="e.g., EZY 8871" />
