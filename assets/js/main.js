@@ -211,7 +211,8 @@
       const date = (dateInput && dateInput.value) || "Flexible";
       const time = (timeInput && timeInput.value) || "Flexible";
       const passengers =
-        (passengersInput && passengersInput.value) || "1-3 Passengers (Sedan)";
+        (passengersInput && passengersInput.value) ||
+        "1-3 Passengers (Hyundai Elantra)";
 
       const lines = [
         "Hello Jo Taxi! I would like to book a ride in Hurghada:",
