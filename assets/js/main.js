@@ -31,8 +31,6 @@
   const serviceTabs = document.querySelectorAll(".service-tab");
   const serviceTypeInput = document.getElementById("serviceType");
   const airportDirectionInput = document.getElementById("airportDirection");
-  const airportDirectionBar = document.getElementById("airportDirectionBar");
-  const directionBtns = document.querySelectorAll(".direction-btn");
   const swapAirportBtn = document.getElementById("swapAirportBtn");
   const pickupLabel = document.getElementById("pickupLabel");
   const dropoffLabel = document.getElementById("dropoffLabel");
@@ -85,12 +83,6 @@
     const normalized = dir === "to" ? "to" : "from";
     const prevDir = airportDirectionInput ? airportDirectionInput.value : "from";
     if (airportDirectionInput) airportDirectionInput.value = normalized;
-
-    directionBtns.forEach((btn) => {
-      const active = btn.dataset.direction === normalized;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-pressed", String(active));
-    });
 
     if (shouldSwapExisting && prevDir !== normalized && pickupInput && dropoffInput) {
       const oldPickup = pickupInput.value;
@@ -150,7 +142,7 @@
 
     const isAirport = Boolean(cfg.isAirport);
 
-    if (airportDirectionBar) airportDirectionBar.classList.toggle("is-hidden", !isAirport);
+    if (swapAirportBtn) swapAirportBtn.classList.toggle("is-hidden", !isAirport);
     if (luggageField) luggageField.classList.toggle("is-hidden", !isAirport);
     if (airportExtraRow) airportExtraRow.classList.toggle("is-hidden", !isAirport);
     if (flightField) flightField.classList.toggle("is-hidden", !isAirport);
@@ -176,12 +168,6 @@
   serviceTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       applyServiceTab(tab.dataset.service);
-    });
-  });
-
-  directionBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      applyAirportDirection(btn.dataset.direction, true);
     });
   });
 

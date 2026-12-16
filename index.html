@@ -522,62 +522,44 @@
               <input type="hidden" id="serviceType" value="Hurghada Airport (HRG) Transfer" />
               <input type="hidden" id="airportDirection" value="from" />
 
-              <div id="airportDirectionBar" class="direction-switch" role="group" aria-label="Airport transfer direction">
-                <button
-                  type="button"
-                  class="direction-btn is-active"
-                  data-direction="from"
-                  aria-pressed="true"
-                >
-                  From Airport (HRG)
-                </button>
+              <div class="location-fields-wrap">
+                <div class="field">
+                  <label id="pickupLabel" for="pickupLocation">Pickup Location (Airport)</label>
+                  <input
+                    id="pickupLocation"
+                    name="pickup"
+                    type="text"
+                    list="hurghadaPlaces"
+                    value="Hurghada International Airport (HRG)"
+                    placeholder="Hurghada International Airport (HRG)"
+                    required
+                  />
+                </div>
+
                 <button
                   type="button"
                   id="swapAirportBtn"
-                  class="direction-swap-btn"
-                  aria-label="Swap pickup and drop-off locations"
-                  title="Swap From / To Airport"
+                  class="location-swap-btn"
+                  aria-label="Switch between From Airport and To Airport"
+                  title="Switch From / To Airport"
                 >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="17 1 21 5 17 9"></polyline>
-                    <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
-                    <polyline points="7 23 3 19 7 15"></polyline>
-                    <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 16V4m0 0L3 8m4-4l4 4"></path>
+                    <path d="M17 8v12m0 0l4-4m-4 4l-4-4"></path>
                   </svg>
                 </button>
-                <button
-                  type="button"
-                  class="direction-btn"
-                  data-direction="to"
-                  aria-pressed="false"
-                >
-                  To Airport (HRG)
-                </button>
-              </div>
 
-              <div class="field">
-                <label id="pickupLabel" for="pickupLocation">Pickup Location</label>
-                <input
-                  id="pickupLocation"
-                  name="pickup"
-                  type="text"
-                  list="hurghadaPlaces"
-                  value="Hurghada International Airport (HRG)"
-                  placeholder="Hurghada International Airport (HRG)"
-                  required
-                />
-              </div>
-
-              <div class="field">
-                <label id="dropoffLabel" for="dropoffLocation">Drop-off Hotel / Destination</label>
-                <input
-                  id="dropoffLocation"
-                  name="dropoff"
-                  type="text"
-                  list="hurghadaPlaces"
-                  placeholder="e.g., El Gouna, Sahl Hasheesh, Makadi Bay, Hotel..."
-                  required
-                />
+                <div class="field">
+                  <label id="dropoffLabel" for="dropoffLocation">Drop-off Hotel / Resort</label>
+                  <input
+                    id="dropoffLocation"
+                    name="dropoff"
+                    type="text"
+                    list="hurghadaPlaces"
+                    placeholder="e.g., El Gouna, Sahl Hasheesh, Makadi Bay, Hotel..."
+                    required
+                  />
+                </div>
               </div>
 
               <datalist id="hurghadaPlaces">

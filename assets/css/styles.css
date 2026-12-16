@@ -699,61 +699,51 @@ ul {
   gap: 11px;
 }
 
-/* Airport From / To Direction Switcher */
-.direction-switch {
+/* Compact Airport Swap Button (Zero extra card height) */
+.location-fields-wrap {
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 6px;
-  padding: 4px;
-  border-radius: 12px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  gap: 11px;
 }
 
-.direction-btn {
-  border: 0;
-  background: transparent;
-  padding: 8px 10px;
-  border-radius: 8px;
-  font-family: var(--font-display);
-  font-size: 0.77rem;
-  font-weight: 700;
-  color: var(--ink-secondary);
-  cursor: pointer;
-  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+.location-fields-wrap:has(.location-swap-btn:not(.is-hidden)) input {
+  padding-right: 46px;
 }
 
-.direction-btn.is-active {
-  background: var(--yellow);
-  color: var(--pitch);
-  box-shadow: var(--shadow-sm);
-}
-
-.direction-swap-btn {
-  width: 32px;
-  height: 32px;
+.location-swap-btn {
+  position: absolute;
+  right: 10px;
+  top: calc(50% + 10px);
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--white);
+  border: 2px solid var(--white);
+  background: var(--yellow);
   color: var(--pitch);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.25s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+  box-shadow: 0 3px 10px rgba(18, 18, 18, 0.16);
+  transition: transform 0.25s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 
-.direction-swap-btn svg {
-  width: 15px;
-  height: 15px;
+.location-swap-btn svg {
+  width: 16px;
+  height: 16px;
 }
 
-.direction-swap-btn:hover {
+.location-swap-btn:hover {
   background: var(--pitch);
-  border-color: var(--pitch);
   color: var(--yellow);
-  transform: rotate(180deg);
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.location-swap-btn:focus-visible {
+  outline: 2px solid var(--pitch);
+  outline-offset: 2px;
 }
 
 .is-hidden {
