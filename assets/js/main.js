@@ -25,10 +25,21 @@
   }
 
   // Booking Widget Service Tabs & Dynamic Fields
+  const AIRPORT_NAME = "Hurghada International Airport (HRG)";
+  const AIRPORT_SERVICE = "Hurghada Airport (HRG) Transfer";
+
   const serviceTabs = document.querySelectorAll(".service-tab");
   const serviceTypeInput = document.getElementById("serviceType");
+  const airportDirectionInput = document.getElementById("airportDirection");
+  const airportDirectionBar = document.getElementById("airportDirectionBar");
+  const directionBtns = document.querySelectorAll(".direction-btn");
+  const swapAirportBtn = document.getElementById("swapAirportBtn");
+  const pickupLabel = document.getElementById("pickupLabel");
+  const dropoffLabel = document.getElementById("dropoffLabel");
   const pickupInput = document.getElementById("pickupLocation");
   const dropoffInput = document.getElementById("dropoffLocation");
+  const luggageField = document.getElementById("luggageField");
+  const airportExtraRow = document.getElementById("airportExtraRow");
   const flightField = document.getElementById("flightField");
   const flightInput = document.getElementById("flightNumber");
   const dateInput = document.getElementById("pickupDate");
@@ -41,28 +52,21 @@
 
   const SERVICE_CONFIG = {
     "Hurghada Airport (HRG) Transfer": {
-      pickupPlaceholder: "Hurghada International Airport (HRG)",
-      pickupDefault: "Hurghada International Airport (HRG)",
-      dropoffPlaceholder: "e.g., Hotel name, El Gouna, Sahl Hasheesh...",
-      signLabel: "Name on Pickup Sign",
-      signPlaceholder: "e.g., Mr. John Smith",
-      showFlight: true,
+      isAirport: true,
     },
     "Hotel & Resort Pickup": {
+      isAirport: false,
+      pickupLabel: "Pickup Hotel / Resort",
+      dropoffLabel: "Drop-off Destination",
       pickupPlaceholder: "e.g., Steigenberger, Rixos, Sunrise Resort...",
-      pickupDefault: "",
       dropoffPlaceholder: "e.g., Hurghada Marina, Senzo Mall, Restaurant...",
-      signLabel: "Guest Name",
-      signPlaceholder: "Name for driver pickup",
-      showFlight: false,
     },
     "Private Hire & City Tour": {
+      isAirport: false,
+      pickupLabel: "Pickup Hotel / Address",
+      dropoffLabel: "Tour Route / Places to Visit",
       pickupPlaceholder: "Your Hurghada hotel or address",
-      pickupDefault: "",
       dropoffPlaceholder: "e.g., Half-Day Hurghada Tour / El Gouna / Marina",
-      signLabel: "Guest Name",
-      signPlaceholder: "Name for driver pickup",
-      showFlight: false,
     },
   };
 
@@ -77,6 +81,61 @@
     dateInput.value = todayStr;
   }
 
+  function applyAirportDirection(dir, shouldSwapExisting) {
+    const normalized = dir === "to" ? "to" : "from";
+    const prevDir = airportDirectionInput ? airportDirectionInput.value : "from";
+    if (airportDirectionInput) airportDirectionInput.value = normalized;
+
+    directionBtns.forEach((btn) => {
+      const active = btn.dataset.direction === normalized;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+
+    if (shouldSwapExisting && prevDir !== normalized && pickupInput && dropoffInput) {
+      const oldPickup = pickupInput.value;
+      const oldDropoff = dropoffInput.value;
+      pickupInput.value = oldDropoff;
+      dropoffInput.value = oldPickup;
+    }
+
+    if (normalized === "from") {
+      if (pickupLabel) pickupLabel.textContent = "Pickup Location (Airport)";
+      if (dropoffLabel) dropoffLabel.textContent = "Drop-off Hotel / Resort";
+      if (pickupInput) {
+        pickupInput.placeholder = AIRPORT_NAME;
+        if (!pickupInput.value || pickupInput.value === AIRPORT_NAME) {
+          pickupInput.value = AIRPORT_NAME;
+        }
+      }
+      if (dropoffInput) {
+        dropoffInput.placeholder = "e.g., El Gouna, Sahl Hasheesh, Makadi Bay, Hotel...";
+        if (dropoffInput.value === AIRPORT_NAME) {
+          dropoffInput.value = "";
+        }
+      }
+      if (signNameLabel) signNameLabel.textContent = "Name on Pickup Sign";
+      if (signNameInput) signNameInput.placeholder = "e.g., Mr. John Smith";
+    } else {
+      if (pickupLabel) pickupLabel.textContent = "Pickup Hotel / Resort";
+      if (dropoffLabel) dropoffLabel.textContent = "Drop-off Location (Airport)";
+      if (pickupInput) {
+        pickupInput.placeholder = "e.g., El Gouna, Sahl Hasheesh, Makadi Bay, Hotel...";
+        if (pickupInput.value === AIRPORT_NAME) {
+          pickupInput.value = "";
+        }
+      }
+      if (dropoffInput) {
+        dropoffInput.placeholder = AIRPORT_NAME;
+        if (!dropoffInput.value || dropoffInput.value === AIRPORT_NAME) {
+          dropoffInput.value = AIRPORT_NAME;
+        }
+      }
+      if (signNameLabel) signNameLabel.textContent = "Name on Pickup Sign";
+      if (signNameInput) signNameInput.placeholder = "e.g., Mr. John Smith";
+    }
+  }
+
   function applyServiceTab(serviceName) {
     const cfg = SERVICE_CONFIG[serviceName];
     if (!cfg) return;
@@ -89,36 +148,28 @@
 
     if (serviceTypeInput) serviceTypeInput.value = serviceName;
 
-    if (pickupInput) {
-      pickupInput.placeholder = cfg.pickupPlaceholder;
-      if (
-        cfg.pickupDefault &&
-        (!pickupInput.value ||
-          pickupInput.value === "Hurghada International Airport (HRG)")
-      ) {
-        pickupInput.value = cfg.pickupDefault;
-      } else if (
-        !cfg.pickupDefault &&
-        pickupInput.value === "Hurghada International Airport (HRG)"
-      ) {
-        pickupInput.value = "";
+    const isAirport = Boolean(cfg.isAirport);
+
+    if (airportDirectionBar) airportDirectionBar.classList.toggle("is-hidden", !isAirport);
+    if (luggageField) luggageField.classList.toggle("is-hidden", !isAirport);
+    if (airportExtraRow) airportExtraRow.classList.toggle("is-hidden", !isAirport);
+    if (flightField) flightField.classList.toggle("is-hidden", !isAirport);
+    if (signNameInput) signNameInput.required = isAirport;
+
+    if (isAirport) {
+      const currentDir = airportDirectionInput ? airportDirectionInput.value : "from";
+      applyAirportDirection(currentDir, false);
+    } else {
+      if (pickupLabel) pickupLabel.textContent = cfg.pickupLabel;
+      if (dropoffLabel) dropoffLabel.textContent = cfg.dropoffLabel;
+      if (pickupInput) {
+        pickupInput.placeholder = cfg.pickupPlaceholder;
+        if (pickupInput.value === AIRPORT_NAME) pickupInput.value = "";
       }
-    }
-
-    if (dropoffInput) {
-      dropoffInput.placeholder = cfg.dropoffPlaceholder;
-    }
-
-    if (flightField) {
-      flightField.classList.toggle("is-hidden", !cfg.showFlight);
-    }
-
-    if (signNameLabel && cfg.signLabel) {
-      signNameLabel.textContent = cfg.signLabel;
-    }
-
-    if (signNameInput && cfg.signPlaceholder) {
-      signNameInput.placeholder = cfg.signPlaceholder;
+      if (dropoffInput) {
+        dropoffInput.placeholder = cfg.dropoffPlaceholder;
+        if (dropoffInput.value === AIRPORT_NAME) dropoffInput.value = "";
+      }
     }
   }
 
@@ -128,9 +179,22 @@
     });
   });
 
+  directionBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      applyAirportDirection(btn.dataset.direction, true);
+    });
+  });
+
+  if (swapAirportBtn) {
+    swapAirportBtn.addEventListener("click", () => {
+      const currentDir = airportDirectionInput ? airportDirectionInput.value : "from";
+      applyAirportDirection(currentDir === "from" ? "to" : "from", true);
+    });
+  }
+
   // Allow service/route buttons on the page to pre-fill or open WhatsApp directly
   document.querySelectorAll("[data-prefill-service]").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
+    btn.addEventListener("click", () => {
       const targetService = btn.dataset.prefillService;
       const targetDropoff = btn.dataset.prefillDropoff || "";
       if (targetService && SERVICE_CONFIG[targetService]) {
@@ -148,8 +212,12 @@
       e.preventDefault();
 
       const service =
-        (serviceTypeInput && serviceTypeInput.value) ||
-        "Hurghada Airport (HRG) Transfer";
+        (serviceTypeInput && serviceTypeInput.value) || AIRPORT_SERVICE;
+      const isAirport = service === AIRPORT_SERVICE;
+      const airportDir =
+        airportDirectionInput && airportDirectionInput.value === "to"
+          ? "Hotel to Hurghada Airport (HRG)"
+          : "Hurghada Airport (HRG) to Hotel";
       const pickup =
         (pickupInput && pickupInput.value.trim()) || "Hurghada";
       const dropoff =
@@ -158,34 +226,34 @@
       const time = (timeInput && timeInput.value) || "Flexible";
       const passengers =
         (passengersInput && passengersInput.value) || "1-3 Passengers (Sedan)";
-      const luggage =
-        (luggageInput && luggageInput.value) || "1-2 Suitcases";
-      const signName =
-        (signNameInput && signNameInput.value.trim()) || "Not provided";
-      const isAirport =
-        flightField && !flightField.classList.contains("is-hidden");
-      const nameLabel = isAirport ? "Name on Pickup Sign" : "Guest Name";
-      const flight =
-        flightInput && isAirport && flightInput.value.trim()
-          ? `\nFlight Number: ${flightInput.value.trim()}`
-          : "";
 
-      const message = [
+      const lines = [
         "Hello Jo Taxi! I would like to book a ride in Hurghada:",
         "",
-        `Service: ${service}`,
-        `${nameLabel}: ${signName}`,
-        `Pickup: ${pickup}`,
-        `Drop-off / Tour: ${dropoff}`,
-        `Date & Time: ${date} at ${time}`,
-        `Vehicle / Passengers: ${passengers}`,
-        `Luggage: ${luggage}${flight}`,
-        "",
-        "Please confirm availability and fixed price. Thank you!",
-      ].join("\n");
+        `Service: ${isAirport ? `${service} (${airportDir})` : service}`,
+      ];
+
+      if (isAirport && signNameInput && signNameInput.value.trim()) {
+        lines.push(`Name on Pickup Sign: ${signNameInput.value.trim()}`);
+      }
+
+      lines.push(`Pickup: ${pickup}`);
+      lines.push(`Drop-off / Tour: ${dropoff}`);
+      lines.push(`Date & Time: ${date} at ${time}`);
+      lines.push(`Vehicle / Passengers: ${passengers}`);
+
+      if (isAirport) {
+        const luggage = (luggageInput && luggageInput.value) || "1-2 Suitcases";
+        lines.push(`Luggage: ${luggage}`);
+        if (flightInput && flightInput.value.trim()) {
+          lines.push(`Flight Number: ${flightInput.value.trim()}`);
+        }
+      }
+
+      lines.push("", "Please confirm availability and fixed price. Thank you!");
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-        message
+        lines.join("\n")
       )}`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
     });

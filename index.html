@@ -520,9 +520,43 @@
 
             <form id="whatsappBookingForm" class="booking-form">
               <input type="hidden" id="serviceType" value="Hurghada Airport (HRG) Transfer" />
+              <input type="hidden" id="airportDirection" value="from" />
+
+              <div id="airportDirectionBar" class="direction-switch" role="group" aria-label="Airport transfer direction">
+                <button
+                  type="button"
+                  class="direction-btn is-active"
+                  data-direction="from"
+                  aria-pressed="true"
+                >
+                  From Airport (HRG)
+                </button>
+                <button
+                  type="button"
+                  id="swapAirportBtn"
+                  class="direction-swap-btn"
+                  aria-label="Swap pickup and drop-off locations"
+                  title="Swap From / To Airport"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="17 1 21 5 17 9"></polyline>
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                    <polyline points="7 23 3 19 7 15"></polyline>
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="direction-btn"
+                  data-direction="to"
+                  aria-pressed="false"
+                >
+                  To Airport (HRG)
+                </button>
+              </div>
 
               <div class="field">
-                <label for="pickupLocation">Pickup Location</label>
+                <label id="pickupLabel" for="pickupLocation">Pickup Location</label>
                 <input
                   id="pickupLocation"
                   name="pickup"
@@ -535,7 +569,7 @@
               </div>
 
               <div class="field">
-                <label for="dropoffLocation">Drop-off Hotel / Destination</label>
+                <label id="dropoffLabel" for="dropoffLocation">Drop-off Hotel / Destination</label>
                 <input
                   id="dropoffLocation"
                   name="dropoff"
@@ -572,7 +606,7 @@
                 </div>
               </div>
 
-              <div class="form-row form-row-2">
+              <div class="form-row form-row-2 form-row-adaptive">
                 <div class="field">
                   <label for="passengers">Passengers &amp; Car</label>
                   <select id="passengers" name="passengers">
@@ -581,7 +615,7 @@
                     <option value="8+ Passengers (Group Van)">8+ Pax (Group Van)</option>
                   </select>
                 </div>
-                <div class="field">
+                <div id="luggageField" class="field">
                   <label for="luggageCount">Luggage / Suitcases</label>
                   <select id="luggageCount" name="luggage">
                     <option value="Hand luggage only">Hand luggage only</option>
@@ -593,8 +627,8 @@
                 </div>
               </div>
 
-              <div class="form-row form-row-2 form-row-adaptive">
-                <div class="field">
+              <div id="airportExtraRow" class="form-row form-row-2">
+                <div id="signNameField" class="field">
                   <label id="signNameLabel" for="signName">Name on Pickup Sign</label>
                   <input
                     id="signName"
