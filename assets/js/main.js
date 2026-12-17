@@ -23,7 +23,7 @@
   function resolveLocaleUrl(targetLang) {
     const isFileProtocol = window.location.protocol === "file:";
     const path = window.location.pathname;
-    const isSubLocale = /\/(de|ru)(\/index\.html|\/)?$/i.test(path);
+    const isSubLocale = /\/(de|ru|ro|fr)(\/index\.html|\/)?$/i.test(path);
 
     if (targetLang === "en") {
       if (isFileProtocol) return isSubLocale ? "../index.html" : "index.html";
@@ -92,10 +92,15 @@
     } catch (_) {}
 
     detectCountryCode().then((countryCode) => {
-      if (countryCode === "DE") {
-        window.location.replace(resolveLocaleUrl("de"));
-      } else if (countryCode === "RU") {
-        window.location.replace(resolveLocaleUrl("ru"));
+      const COUNTRY_TO_LANG = {
+        DE: "de",
+        RU: "ru",
+        RO: "ro",
+        FR: "fr",
+      };
+      const targetLang = COUNTRY_TO_LANG[countryCode];
+      if (targetLang) {
+        window.location.replace(resolveLocaleUrl(targetLang));
       }
       // Otherwise remain on default English page
     });
@@ -282,6 +287,84 @@
       waDefaultLoc: "Хургада",
       waTbc: "Уточню позже",
       waFlexible: "По согласованию",
+    },
+    ro: {
+      airportName: "Aeroportul Internațional Hurghada (HRG)",
+      airportService: "Transfer Aeroport Hurghada (HRG)",
+      hotelService: "Preluare de la Hotel & Resort",
+      tourService: "Șofer Privat & Tur de Oraș",
+      fromPickupLabel: "Locul preluării (Aeroport)",
+      fromDropoffLabel: "Hotel / Resort de destinație",
+      toPickupLabel: "Hotel / Resort de preluare",
+      toDropoffLabel: "Destinație (Aeroport)",
+      hotelPlaceholder: "ex., El Gouna, Sahl Hasheesh, Makadi Bay, Hotel...",
+      hotelPickupLabel: "Hotel / Resort de preluare",
+      hotelDropoffLabel: "Destinație",
+      hotelPickupPlaceholder: "ex., Steigenberger, Rixos, Sunrise Resort...",
+      hotelDropoffPlaceholder: "ex., Hurghada Marina, Senzo Mall, Restaurant...",
+      tourPickupLabel: "Hotel / Adresă din Hurghada",
+      tourDropoffLabel: "Traseu dorit / Obiective",
+      tourPickupPlaceholder: "Hotelul sau adresa dvs. din Hurghada",
+      tourDropoffPlaceholder: "ex., Tur de jumătate de zi Hurghada / El Gouna / Marina",
+      signLabel: "Nume pe pancarta de întâmpinare",
+      signPlaceholder: "ex., Andrei Popescu",
+      defaultVehicle: "1-3 Pasageri (Sedan)",
+      defaultLuggage: "1-2 Valize",
+      dirFromText: "Aeroport Hurghada (HRG) → Hotel",
+      dirToText: "Hotel → Aeroport Hurghada (HRG)",
+      waGreeting: "Bună ziua, Jo Taxi! Doresc să rezerv o cursă în Hurghada:",
+      waService: "Serviciu",
+      waSignName: "Nume pe pancartă",
+      waPickup: "Preluare",
+      waDropoff: "Destinație / Tur",
+      waDateTime: "Data și ora",
+      waAt: "la",
+      waVehicle: "Mașină / Pasageri",
+      waLuggage: "Bagaje",
+      waFlight: "Număr zbor",
+      waClosing: "Vă rog să confirmați disponibilitatea și prețul fix. Mulțumesc!",
+      waDefaultLoc: "Hurghada",
+      waTbc: "De confirmat",
+      waFlexible: "Flexibil",
+    },
+    fr: {
+      airportName: "Aéroport International d'Hurghada (HRG)",
+      airportService: "Transfert Aéroport Hurghada (HRG)",
+      hotelService: "Prise en charge Hôtel & Resort",
+      tourService: "Chauffeur Privé & Visite de la Ville",
+      fromPickupLabel: "Lieu de prise en charge (Aéroport)",
+      fromDropoffLabel: "Hôtel / Resort de destination",
+      toPickupLabel: "Hôtel / Resort de départ",
+      toDropoffLabel: "Destination (Aéroport)",
+      hotelPlaceholder: "ex. El Gouna, Sahl Hasheesh, Makadi Bay, Hôtel...",
+      hotelPickupLabel: "Hôtel / Resort de prise en charge",
+      hotelDropoffLabel: "Destination",
+      hotelPickupPlaceholder: "ex. Steigenberger, Rixos, Sunrise Resort...",
+      hotelDropoffPlaceholder: "ex. Hurghada Marina, Senzo Mall, Restaurant...",
+      tourPickupLabel: "Hôtel / Adresse à Hurghada",
+      tourDropoffLabel: "Itinéraire / Lieux à visiter",
+      tourPickupPlaceholder: "Votre hôtel ou adresse à Hurghada",
+      tourDropoffPlaceholder: "ex. Visite demi-journée Hurghada / El Gouna / Marina",
+      signLabel: "Nom sur la pancarte d'accueil",
+      signPlaceholder: "ex. M. Jean Dupont",
+      defaultVehicle: "1-3 Passagers (Sedan)",
+      defaultLuggage: "1-2 Valises",
+      dirFromText: "Aéroport Hurghada (HRG) → Hôtel",
+      dirToText: "Hôtel → Aéroport Hurghada (HRG)",
+      waGreeting: "Bonjour Jo Taxi ! Je souhaite réserver un trajet à Hurghada :",
+      waService: "Service",
+      waSignName: "Nom sur la pancarte",
+      waPickup: "Départ",
+      waDropoff: "Destination / Visite",
+      waDateTime: "Date et heure",
+      waAt: "à",
+      waVehicle: "Véhicule / Passagers",
+      waLuggage: "Bagages",
+      waFlight: "Numéro de vol",
+      waClosing: "Merci de confirmer la disponibilité et le tarif fixe !",
+      waDefaultLoc: "Hurghada",
+      waTbc: "À confirmer",
+      waFlexible: "Flexible",
     },
   };
 
