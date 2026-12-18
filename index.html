@@ -22,13 +22,13 @@
   <meta name="ICBM" content="27.2579, 33.8116" />
 
   <!-- Canonical & Multilingual Hreflang (SEO) -->
-  <link rel="canonical" href="https://jotaxihurghada.com/" />
-  <link rel="alternate" hreflang="en" href="https://jotaxihurghada.com/" />
-  <link rel="alternate" hreflang="de" href="https://jotaxihurghada.com/de/" />
-  <link rel="alternate" hreflang="ru" href="https://jotaxihurghada.com/ru/" />
-  <link rel="alternate" hreflang="ro" href="https://jotaxihurghada.com/ro/" />
-  <link rel="alternate" hreflang="fr" href="https://jotaxihurghada.com/fr/" />
-  <link rel="alternate" hreflang="x-default" href="https://jotaxihurghada.com/" />
+  <link rel="canonical" href="https://www.jo-taxi.com/" />
+  <link rel="alternate" hreflang="en" href="https://www.jo-taxi.com/" />
+  <link rel="alternate" hreflang="de" href="https://www.jo-taxi.com/de/" />
+  <link rel="alternate" hreflang="ru" href="https://www.jo-taxi.com/ru/" />
+  <link rel="alternate" hreflang="ro" href="https://www.jo-taxi.com/ro/" />
+  <link rel="alternate" hreflang="fr" href="https://www.jo-taxi.com/fr/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.jo-taxi.com/" />
 
   <!-- Open Graph / Facebook / WhatsApp Preview -->
   <meta property="og:type" content="website" />
@@ -38,11 +38,11 @@
   <meta property="og:locale:alternate" content="ru_RU" />
   <meta property="og:locale:alternate" content="ro_RO" />
   <meta property="og:locale:alternate" content="fr_FR" />
-  <meta property="og:url" content="https://jotaxihurghada.com/" />
+  <meta property="og:url" content="https://www.jo-taxi.com/" />
   <meta property="og:title" content="Jo Taxi Hurghada — Reliable Airport (HRG) Transfers &amp; Private Taxi" />
   <meta property="og:description"
     content="24/7 fixed-fare Hurghada Airport (HRG) transfers, hotel &amp; resort pickups, and private city tours. Instant booking on WhatsApp: +20 11 13400175." />
-  <meta property="og:image" content="https://jotaxihurghada.com/assets/images/og-cover.jpg" />
+  <meta property="og:image" content="https://www.jo-taxi.com/assets/images/og-cover.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Jo Taxi Hurghada modern white sedan along the Red Sea coastline" />
@@ -52,7 +52,7 @@
   <meta name="twitter:title" content="Jo Taxi Hurghada — Airport (HRG) Transfers &amp; Private Taxi" />
   <meta name="twitter:description"
     content="Meet &amp; greet Hurghada Airport transfers, hotel pickups &amp; private city tours. Fixed prices, 24/7 WhatsApp booking." />
-  <meta name="twitter:image" content="https://jotaxihurghada.com/assets/images/og-cover.jpg" />
+  <meta name="twitter:image" content="https://www.jo-taxi.com/assets/images/og-cover.jpg" />
 
   <!-- Favicons & Web App Manifest -->
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png" />
@@ -79,7 +79,7 @@
       var STORAGE_KEY = "jotaxi_preferred_lang";
       var SESSION_KEY = "jotaxi_lang_checked";
       var BOT_RE =
-        /bot|crawler|spider|slurp|googlebot|bingbot|yandex|baiduspider|duckduckbot|applebot|facebookexternalhit|facebot|twitterbot|whatsapp|linkedinbot|telegrambot|slackbot|embedly|quora|pinterest|lighthouse|pagespeed|gtmetrix|pingdom/i;
+        /bot|crawler|spider|slurp|googlebot|bingbot|yandex|baiduspider|duckduckbot|applebot|oai-searchbot|chatgpt-user|gptbot|perplexitybot|claudebot|anthropic-ai|google-extended|facebookexternalhit|facebot|twitterbot|whatsapp|linkedinbot|telegrambot|slackbot|embedly|quora|pinterest|lighthouse|pagespeed|gtmetrix|pingdom/i;
 
       function normalizeLang(tag) {
         if (!tag || typeof tag !== "string") return "";
@@ -189,21 +189,24 @@
 
   <!-- Structured Data (JSON-LD: TaxiService / LocalBusiness, WebSite, Reviews, FAQPage) -->
   <script type="application/ld+json">
-    {
+        {
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": ["TaxiService", "LocalBusiness"],
-          "@id": "https://jotaxihurghada.com/#business",
+          "@type": [
+            "TaxiService",
+            "LocalBusiness"
+          ],
+          "@id": "https://www.jo-taxi.com/#business",
           "name": "Jo Taxi Hurghada",
           "alternateName": "Jo Taxi",
           "description": "24/7 licensed tourist taxi and private transfer service in Hurghada, Egypt specializing in Hurghada International Airport (HRG) transfers, hotel & resort pickups, and private hire city tours.",
-          "url": "https://jotaxihurghada.com/",
-          "logo": "https://jotaxihurghada.com/assets/images/logo-light.png",
+          "url": "https://www.jo-taxi.com/",
+          "logo": "https://www.jo-taxi.com/assets/images/logo-light.png",
           "image": [
-            "https://jotaxihurghada.com/assets/images/og-cover.jpg",
-            "https://jotaxihurghada.com/assets/images/hero-hurghada-taxi.jpg",
-            "https://jotaxihurghada.com/assets/images/service-airport-hrg.jpg"
+            "https://www.jo-taxi.com/assets/images/og-cover.jpg",
+            "https://www.jo-taxi.com/assets/images/hero-hurghada-taxi.jpg",
+            "https://www.jo-taxi.com/assets/images/service-airport-hrg.jpg"
           ],
           "telephone": "+201113400175",
           "priceRange": "$$",
@@ -221,14 +224,39 @@
             "longitude": 33.8116
           },
           "areaServed": [
-            { "@type": "City", "name": "Hurghada" },
-            { "@type": "Airport", "name": "Hurghada International Airport", "iataCode": "HRG" },
-            { "@type": "Place", "name": "El Gouna" },
-            { "@type": "Place", "name": "Sahl Hasheesh" },
-            { "@type": "Place", "name": "Makadi Bay" },
-            { "@type": "Place", "name": "Soma Bay" },
-            { "@type": "Place", "name": "Safaga" },
-            { "@type": "Place", "name": "Marsa Alam" }
+            {
+              "@type": "City",
+              "name": "Hurghada"
+            },
+            {
+              "@type": "Airport",
+              "name": "Hurghada International Airport",
+              "iataCode": "HRG"
+            },
+            {
+              "@type": "Place",
+              "name": "El Gouna"
+            },
+            {
+              "@type": "Place",
+              "name": "Sahl Hasheesh"
+            },
+            {
+              "@type": "Place",
+              "name": "Makadi Bay"
+            },
+            {
+              "@type": "Place",
+              "name": "Soma Bay"
+            },
+            {
+              "@type": "Place",
+              "name": "Safaga"
+            },
+            {
+              "@type": "Place",
+              "name": "Marsa Alam"
+            }
           ],
           "openingHoursSpecification": [
             {
@@ -250,7 +278,14 @@
             "@type": "ContactPoint",
             "telephone": "+201113400175",
             "contactType": "reservations",
-            "availableLanguage": ["English", "German", "Russian", "Romanian", "French", "Arabic"],
+            "availableLanguage": [
+              "English",
+              "German",
+              "Russian",
+              "Romanian",
+              "French",
+              "Arabic"
+            ],
             "areaServed": "EG"
           },
           "sameAs": [
@@ -297,34 +332,86 @@
           "review": [
             {
               "@type": "Review",
-              "author": { "@type": "Person", "name": "Sarah & Tom Wilkins" },
-              "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+              "author": {
+                "@type": "Person",
+                "name": "Sarah & Tom Wilkins"
+              },
+              "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": "5",
+                "bestRating": "5"
+              },
               "reviewBody": "Our flight into HRG landed 50 minutes late and our Jo Taxi driver was still smiling at arrivals with our name sign. Spotless air-conditioned car straight to our resort in Sahl Hasheesh with zero haggling."
             },
             {
               "@type": "Review",
-              "author": { "@type": "Person", "name": "Lukas Weber" },
-              "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+              "author": {
+                "@type": "Person",
+                "name": "Lukas Weber"
+              },
+              "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": "5",
+                "bestRating": "5"
+              },
               "reviewBody": "Booked on WhatsApp in two minutes for a 7-seater Family MPV to El Gouna. The driver arrived 10 minutes early, helped with all four suitcases, and the fixed price was far better than hotel taxis."
             },
             {
               "@type": "Review",
-              "author": { "@type": "Person", "name": "Elena Rossi" },
-              "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+              "author": {
+                "@type": "Person",
+                "name": "Elena Rossi"
+              },
+              "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": "5",
+                "bestRating": "5"
+              },
               "reviewBody": "We hired Jo Taxi for a half-day Hurghada city tour—Marina Boulevard, Al Mina Mosque, Old Town Dahar, and dinner pickup afterward. Friendly English-speaking driver who respected our pace."
             }
-          ]
+          ],
+          "serviceArea": {
+            "@type": "GeoCircle",
+            "geoMidpoint": {
+              "@type": "GeoCoordinates",
+              "latitude": 27.2579,
+              "longitude": 33.8116
+            },
+            "geoRadius": 120000
+          },
+          "knowsAbout": [
+            "Hurghada International Airport (HRG) Transfers",
+            "Hurghada Hotel and Resort Taxi Pickups",
+            "El Gouna Private Transfers",
+            "Sahl Hasheesh and Makadi Bay Transfers",
+            "Soma Bay and Safaga Transfers",
+            "Hurghada Private City Tours"
+          ],
+          "potentialAction": {
+            "@type": "ReserveAction",
+            "name": "Book Jo Taxi Hurghada on WhatsApp",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://wa.me/201113400175",
+              "actionPlatform": [
+                "http://schema.org/DesktopWebPlatform",
+                "http://schema.org/MobileWebPlatform",
+                "http://schema.org/IOSPlatform",
+                "http://schema.org/AndroidPlatform"
+              ]
+            }
+          }
         },
         {
           "@type": "WebSite",
-          "@id": "https://jotaxihurghada.com/#website",
-          "url": "https://jotaxihurghada.com/",
+          "@id": "https://www.jo-taxi.com/#website",
+          "url": "https://www.jo-taxi.com/",
           "name": "Jo Taxi Hurghada",
           "inLanguage": "en"
         },
         {
           "@type": "FAQPage",
-          "@id": "https://jotaxihurghada.com/#faq",
+          "@id": "https://www.jo-taxi.com/#faq",
           "mainEntity": [
             {
               "@type": "Question",

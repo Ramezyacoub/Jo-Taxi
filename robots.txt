@@ -1,5 +1,31 @@
+# Jo Taxi Hurghada — Search Engine & AI Search Crawler Policy
 User-agent: *
 Allow: /
 
-# Update the domain below once your live custom domain is connected
-Sitemap: https://jotaxihurghada.com/sitemap.xml
+# Explicitly welcome AI Search & Generative Engine crawlers (GEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Yandex
+Allow: /
+
+Sitemap: https://www.jo-taxi.com/sitemap.xml
+# AI Knowledge Summary: https://www.jo-taxi.com/llms.txt
