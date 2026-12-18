@@ -89,10 +89,12 @@
 
       function detectDeviceLang() {
         var list = [];
-        if (Array.isArray(navigator.languages) && navigator.languages.length) {
-          list = list.concat(navigator.languages);
-        }
         if (navigator.language) list.push(navigator.language);
+        if (navigator.languages && navigator.languages.length) {
+          for (var j = 0; j < navigator.languages.length; j++) {
+            list.push(navigator.languages[j]);
+          }
+        }
         if (navigator.userLanguage) list.push(navigator.userLanguage);
 
         for (var i = 0; i < list.length; i++) {
@@ -170,15 +172,14 @@
       // 5. Loop-guard if user navigated back to / from a localized subpage (even with storage disabled)
       if (isFromLocalizedSubpage()) return;
 
-      // 6. Run once per browser tab session
-      if (checkedInSession) return;
-      try {
-        sessionStorage.setItem(SESSION_KEY, "1");
-      } catch (_) { }
-
-      // 7. Match iOS / Android / Desktop preferred device languages in priority order
+      // 6. Match iOS / Android / Desktop preferred device languages in priority order
       var detected = detectDeviceLang();
       if (detected !== "en") {
+        // Guard against re-redirecting if already redirected once in this tab
+        if (checkedInSession) return;
+        try {
+          sessionStorage.setItem(SESSION_KEY, "1");
+        } catch (_) { }
         window.location.replace(buildTargetUrl(detected));
       }
     })();
