@@ -1,115 +1,18 @@
 /* ==========================================================================
-   Jo Taxi Hurghada — Multilingual IP Detection, Language Switcher & Booking
+   Jo Taxi Hurghada — Language Switcher, Mobile Menu & Localized Booking
    ========================================================================== */
 (function () {
   "use strict";
 
   const WHATSAPP_NUMBER = "201113400175";
   const LANG_STORAGE_KEY = "jotaxi_preferred_lang";
-  const GEO_CHECKED_KEY = "jotaxi_geo_checked";
   const PAGE_LANG = (document.documentElement.lang || "en")
     .slice(0, 2)
     .toLowerCase();
 
   // --------------------------------------------------------------------------
-  // 1. SEO-Safe Country-IP Auto-Language Detection (DE -> German, RU -> Russian)
-  //    - Skips search engine crawlers/bots so every locale indexes cleanly
-  //    - Respects explicit manual selection saved in localStorage
-  //    - Runs once per session on the default English entry page
-  // --------------------------------------------------------------------------
-  const BOT_REGEX =
-    /bot|crawler|spider|slurp|googlebot|bingbot|yandex|baiduspider|duckduckbot|facebookexternalhit|twitterbot|whatsapp|linkedinbot|embedly|quora|pinterest|lighthouse|pagespeed/i;
-
-  function resolveLocaleUrl(targetLang) {
-    const isFileProtocol = window.location.protocol === "file:";
-    const path = window.location.pathname;
-    const isSubLocale = /\/(de|ru|ro|fr)(\/index\.html|\/)?$/i.test(path);
-
-    if (targetLang === "en") {
-      if (isFileProtocol) return isSubLocale ? "../index.html" : "index.html";
-      return isSubLocale ? "../" : "./";
-    }
-    if (isFileProtocol) {
-      return isSubLocale
-        ? `../${targetLang}/index.html`
-        : `${targetLang}/index.html`;
-    }
-    return isSubLocale ? `../${targetLang}/` : `${targetLang}/`;
-  }
-
-  async function detectCountryCode() {
-    const endpoints = [
-      {
-        url: "https://api.country.is/",
-        extract: (d) => d && d.country,
-      },
-      {
-        url: "https://ipwho.is/?fields=country_code",
-        extract: (d) => d && d.country_code,
-      },
-    ];
-
-    for (const ep of endpoints) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 2200);
-      try {
-        const res = await fetch(ep.url, {
-          signal: controller.signal,
-          cache: "no-store",
-        });
-        clearTimeout(timer);
-        if (!res.ok) continue;
-        const data = await res.json();
-        const code = String(ep.extract(data) || "").toUpperCase();
-        if (code.length === 2) return code;
-      } catch (_) {
-        clearTimeout(timer);
-      }
-    }
-    return null;
-  }
-
-  function runAutoGeoLanguage() {
-    if (BOT_REGEX.test(navigator.userAgent || "")) return;
-
-    let savedLang = null;
-    let alreadyChecked = null;
-    try {
-      savedLang = localStorage.getItem(LANG_STORAGE_KEY);
-      alreadyChecked = sessionStorage.getItem(GEO_CHECKED_KEY);
-    } catch (_) {
-      return;
-    }
-
-    // If user explicitly chose a language previously, respect it (never override)
-    if (savedLang) return;
-
-    // Only auto-detect on the default English entry page once per session
-    if (PAGE_LANG !== "en" || alreadyChecked) return;
-
-    try {
-      sessionStorage.setItem(GEO_CHECKED_KEY, "1");
-    } catch (_) {}
-
-    detectCountryCode().then((countryCode) => {
-      const COUNTRY_TO_LANG = {
-        DE: "de",
-        RU: "ru",
-        RO: "ro",
-        FR: "fr",
-      };
-      const targetLang = COUNTRY_TO_LANG[countryCode];
-      if (targetLang) {
-        window.location.replace(resolveLocaleUrl(targetLang));
-      }
-      // Otherwise remain on default English page
-    });
-  }
-
-  runAutoGeoLanguage();
-
-  // --------------------------------------------------------------------------
-  // 2. Language Switcher Dropdown & Preference Persistence
+  // 1. Language Switcher Dropdown & Preference Persistence
+  //    (Instant device-language detection runs pre-paint in index.html <head>)
   // --------------------------------------------------------------------------
   const langToggle = document.getElementById("langToggle");
   const langMenu = document.getElementById("langMenu");
@@ -136,13 +39,35 @@
     });
   }
 
+  function saveLanguagePreference(lang) {
+    let persisted = false;
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, lang);
+      persisted = true;
+    } catch (_) {}
+    try {
+      sessionStorage.setItem(LANG_STORAGE_KEY, lang);
+      persisted = true;
+    } catch (_) {}
+    return persisted;
+  }
+
   document.querySelectorAll("[data-lang-choice]").forEach((link) => {
-    link.addEventListener("click", () => {
+    link.addEventListener("click", (e) => {
       const chosen = link.getAttribute("data-lang-choice");
-      if (chosen) {
-        try {
-          localStorage.setItem(LANG_STORAGE_KEY, chosen);
-        } catch (_) {}
+      if (!chosen) return;
+
+      const persisted = saveLanguagePreference(chosen);
+
+      // If browser/WebView blocks both localStorage & sessionStorage and user
+      // explicitly switches to English, append ?lang=en to guarantee zero loop.
+      if (!persisted && chosen === "en") {
+        const rawHref = link.getAttribute("href");
+        if (rawHref && rawHref.indexOf("lang=") === -1) {
+          e.preventDefault();
+          const sep = rawHref.indexOf("?") === -1 ? "?" : "&";
+          window.location.href = `${rawHref}${sep}lang=en`;
+        }
       }
     });
   });

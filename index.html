@@ -71,6 +71,119 @@
   <link rel="preload" as="image" href="assets/images/hero-hurghada-taxi.webp" type="image/webp"
     media="(min-width: 980px)" fetchpriority="high" />
 
+  <!-- Instant SEO-Safe Device Language Detection (iOS, Android & Desktop — Zero IP APIs) -->
+  <script id="deviceLangDetector">
+    (function () {
+      var SUPPORTED = { en: 1, de: 1, ru: 1, ro: 1, fr: 1 };
+      var ALIASES = { mo: "ro" };
+      var STORAGE_KEY = "jotaxi_preferred_lang";
+      var SESSION_KEY = "jotaxi_lang_checked";
+      var BOT_RE =
+        /bot|crawler|spider|slurp|googlebot|bingbot|yandex|baiduspider|duckduckbot|applebot|facebookexternalhit|facebot|twitterbot|whatsapp|linkedinbot|telegrambot|slackbot|embedly|quora|pinterest|lighthouse|pagespeed|gtmetrix|pingdom/i;
+
+      function normalizeLang(tag) {
+        if (!tag || typeof tag !== "string") return "";
+        var base = tag.trim().toLowerCase().replace(/_/g, "-").split("-")[0];
+        return ALIASES[base] || base;
+      }
+
+      function detectDeviceLang() {
+        var list = [];
+        if (Array.isArray(navigator.languages) && navigator.languages.length) {
+          list = list.concat(navigator.languages);
+        }
+        if (navigator.language) list.push(navigator.language);
+        if (navigator.userLanguage) list.push(navigator.userLanguage);
+
+        for (var i = 0; i < list.length; i++) {
+          var code = normalizeLang(list[i]);
+          if (SUPPORTED[code]) return code;
+        }
+        return "en";
+      }
+
+      function buildTargetUrl(lang, customSearch) {
+        var isFile = window.location.protocol === "file:";
+        var pathname = window.location.pathname || "/";
+        var dest;
+        if (isFile) {
+          dest = lang + "/index.html";
+        } else if (pathname.slice(-1) === "/" || /\.html?$/i.test(pathname)) {
+          dest = lang + "/";
+        } else {
+          dest = pathname + "/" + lang + "/";
+        }
+        var search = typeof customSearch === "string" ? customSearch : (window.location.search || "");
+        return dest + search + (window.location.hash || "");
+      }
+
+      function isFromLocalizedSubpage() {
+        try {
+          if (!document.referrer) return false;
+          var ref = new URL(document.referrer, window.location.href);
+          if (ref.origin !== window.location.origin) return false;
+          return /\/(de|ru|ro|fr)(\/index\.html|\/)?$/i.test(ref.pathname);
+        } catch (_) {
+          return false;
+        }
+      }
+
+      // 1. Never redirect search crawlers, social preview bots, or speed auditors
+      if (BOT_RE.test(navigator.userAgent || "")) return;
+
+      // 2. Respect explicit URL query overrides (?noredirect=1 or ?lang=en|de|ru|ro|fr)
+      try {
+        var params = new URLSearchParams(window.location.search || "");
+        if (params.has("noredirect")) return;
+        if (params.has("lang")) {
+          var forced = normalizeLang(params.get("lang"));
+          if (forced === "en") return;
+          if (forced && SUPPORTED[forced]) {
+            params.delete("lang");
+            var remaining = params.toString();
+            window.location.replace(buildTargetUrl(forced, remaining ? "?" + remaining : ""));
+          }
+          return;
+        }
+      } catch (_) {}
+
+      // 3. Read saved manual preference (gracefully handles storage-blocked WebViews / Private Mode)
+      var savedLang = null;
+      var checkedInSession = false;
+      try {
+        savedLang = localStorage.getItem(STORAGE_KEY);
+      } catch (_) {}
+      try {
+        if (!savedLang) savedLang = sessionStorage.getItem(STORAGE_KEY);
+        checkedInSession = sessionStorage.getItem(SESSION_KEY) === "1";
+      } catch (_) {}
+
+      // 4. Honor previous explicit language choice from switcher
+      if (savedLang) {
+        var normalizedSaved = normalizeLang(savedLang);
+        if (normalizedSaved && normalizedSaved !== "en" && SUPPORTED[normalizedSaved]) {
+          window.location.replace(buildTargetUrl(normalizedSaved));
+        }
+        return;
+      }
+
+      // 5. Loop-guard if user navigated back to / from a localized subpage (even with storage disabled)
+      if (isFromLocalizedSubpage()) return;
+
+      // 6. Run once per browser tab session
+      if (checkedInSession) return;
+      try {
+        sessionStorage.setItem(SESSION_KEY, "1");
+      } catch (_) {}
+
+      // 7. Match iOS / Android / Desktop preferred device languages in priority order
+      var detected = detectDeviceLang();
+      if (detected !== "en") {
+        window.location.replace(buildTargetUrl(detected));
+      }
+    })();
+  </script>
+
   <link rel="stylesheet" href="assets/css/styles.css" />
 
   <!-- Structured Data (JSON-LD: TaxiService / LocalBusiness, WebSite, Reviews, FAQPage) -->
