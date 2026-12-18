@@ -145,18 +145,18 @@
           }
           return;
         }
-      } catch (_) {}
+      } catch (_) { }
 
       // 3. Read saved manual preference (gracefully handles storage-blocked WebViews / Private Mode)
       var savedLang = null;
       var checkedInSession = false;
       try {
         savedLang = localStorage.getItem(STORAGE_KEY);
-      } catch (_) {}
+      } catch (_) { }
       try {
         if (!savedLang) savedLang = sessionStorage.getItem(STORAGE_KEY);
         checkedInSession = sessionStorage.getItem(SESSION_KEY) === "1";
-      } catch (_) {}
+      } catch (_) { }
 
       // 4. Honor previous explicit language choice from switcher
       if (savedLang) {
@@ -174,7 +174,7 @@
       if (checkedInSession) return;
       try {
         sessionStorage.setItem(SESSION_KEY, "1");
-      } catch (_) {}
+      } catch (_) { }
 
       // 7. Match iOS / Android / Desktop preferred device languages in priority order
       var detected = detectDeviceLang();
@@ -1086,8 +1086,8 @@
               <picture>
                 <source srcset="assets/images/fleet-elantra.webp" type="image/webp" />
                 <img src="assets/images/fleet-elantra.jpg"
-                  alt="Spotless modern white Sedan parked along the Hurghada Red Sea coast" width="960"
-                  height="600" loading="lazy" decoding="async" />
+                  alt="Spotless modern white Sedan parked along the Hurghada Red Sea coast" width="960" height="600"
+                  loading="lazy" decoding="async" />
               </picture>
               <span class="fleet-badge">Most Booked</span>
             </div>
@@ -1134,8 +1134,8 @@
               <picture>
                 <source srcset="assets/images/fleet-xpander.webp" type="image/webp" />
                 <img src="assets/images/fleet-xpander.jpg"
-                  alt="Modern white 7-seater Family MPV at a palm-lined Hurghada resort driveway"
-                  width="960" height="600" loading="lazy" decoding="async" />
+                  alt="Modern white 7-seater Family MPV at a palm-lined Hurghada resort driveway" width="960"
+                  height="600" loading="lazy" decoding="async" />
               </picture>
               <span class="fleet-badge">Family Favorite</span>
             </div>
