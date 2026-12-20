@@ -1,4 +1,12 @@
 {
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/de/index.html", "destination": "/de/", "permanent": true },
+    { "source": "/ru/index.html", "destination": "/ru/", "permanent": true },
+    { "source": "/ro/index.html", "destination": "/ro/", "permanent": true },
+    { "source": "/fr/index.html", "destination": "/fr/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

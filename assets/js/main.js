@@ -59,6 +59,21 @@
 
       const persisted = saveLanguagePreference(chosen);
 
+      // Support offline local file:// previews cleanly while keeping canonical /de/ URLs in HTML
+      if (window.location.protocol === "file:") {
+        e.preventDefault();
+        const isSub = /\/(de|ru|ro|fr)\/index\.html$/i.test(window.location.pathname);
+        let target;
+        if (chosen === "en") {
+          target = isSub ? "../index.html" : "index.html";
+        } else {
+          target = isSub ? `../${chosen}/index.html` : `${chosen}/index.html`;
+        }
+        if (!persisted && chosen === "en") target += "?lang=en";
+        window.location.href = target;
+        return;
+      }
+
       // If browser/WebView blocks both localStorage & sessionStorage and user
       // explicitly switches to English, append ?lang=en to guarantee zero loop.
       if (!persisted && chosen === "en") {
