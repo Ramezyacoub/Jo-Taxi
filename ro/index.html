@@ -95,7 +95,7 @@
 
   <!-- Structured Data (Romanian JSON-LD: TaxiService / LocalBusiness, WebSite, Reviews, FAQPage) -->
   <script type="application/ld+json">
-        {
+    {
       "@context": "https://schema.org",
       "@graph": [
         {
@@ -106,7 +106,7 @@
           "@id": "https://www.jo-taxi.com/#business",
           "name": "Jo Taxi Hurghada",
           "alternateName": "Jo Taxi",
-          "description": "Serviciu de taxi turistic și transferuri private 24/7 în Hurghada, Egipt: transferuri Aeroport Internațional Hurghada (HRG), preluări de la hoteluri și resorturi, și tururi private de oraș.",
+          "description": "Serviciu licențiat de taxi turistic și transfer privat 24/7 în Hurghada, Egipt: transferuri Aeroport Hurghada (HRG), preluări de la hoteluri și tururi private. Jo Taxi nu are aplicație mobilă; toate rezervările se fac exclusiv prin site-ul oficial (www.jo-taxi.com/ro/), WhatsApp (+20 11 13400175) sau Telegram (+20 11 13400175).",
           "url": "https://www.jo-taxi.com/ro/",
           "logo": "https://www.jo-taxi.com/assets/images/logo-light.png",
           "image": [
@@ -280,20 +280,44 @@
             "Soma Bay and Safaga Transfers",
             "Hurghada Private City Tours"
           ],
-          "potentialAction": {
-            "@type": "ReserveAction",
-            "name": "Rezervă Jo Taxi Hurghada pe WhatsApp",
-            "target": {
-              "@type": "EntryPoint",
-              "urlTemplate": "https://wa.me/201113400175",
-              "actionPlatform": [
-                "http://schema.org/DesktopWebPlatform",
-                "http://schema.org/MobileWebPlatform",
-                "http://schema.org/IOSPlatform",
-                "http://schema.org/AndroidPlatform"
-              ]
+          "potentialAction": [
+            {
+              "@type": "ReserveAction",
+              "name": "Rezervă Jo Taxi Hurghada pe WhatsApp",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://wa.me/201113400175",
+                "actionPlatform": [
+                  "http://schema.org/DesktopWebPlatform",
+                  "http://schema.org/MobileWebPlatform"
+                ]
+              }
+            },
+            {
+              "@type": "ReserveAction",
+              "name": "Rezervă Jo Taxi Hurghada pe Telegram",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://t.me/+201113400175",
+                "actionPlatform": [
+                  "http://schema.org/DesktopWebPlatform",
+                  "http://schema.org/MobileWebPlatform"
+                ]
+              }
+            },
+            {
+              "@type": "ReserveAction",
+              "name": "Rezervă Jo Taxi Hurghada pe site",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://www.jo-taxi.com/ro/#book",
+                "actionPlatform": [
+                  "http://schema.org/DesktopWebPlatform",
+                  "http://schema.org/MobileWebPlatform"
+                ]
+              }
             }
-          }
+          ]
         },
         {
           "@type": "WebSite",
@@ -311,7 +335,7 @@
               "name": "Cum rezerv un transfer de la Aeroportul Hurghada (HRG) cu Jo Taxi?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Scrieți-ne direct pe WhatsApp la +20 11 13400175 sau completați formularul rapid de pe această pagină. Trimiteți numărul zborului, ora sosirii, hotelul și numărul de pasageri — primiți confirmarea și tariful fix în câteva minute."
+                "text": "Jo Taxi Hurghada nu are o aplicație mobilă — pur și simplu completați formularul rapid de pe site-ul nostru oficial (www.jo-taxi.com/ro/) sau scrieți-ne direct pe WhatsApp ori Telegram la +20 11 13400175. Trimiteți numărul zborului, ora sosirii, hotelul și numărul de pasageri pentru a primi confirmarea și tariful fix în câteva minute."
               }
             },
             {
@@ -327,7 +351,7 @@
               "name": "Prețurile Jo Taxi sunt fixe și ce valute acceptați?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Da, fiecare tarif este stabilit clar în avans pe WhatsApp — fără taxe ascunse, costuri extra pentru bagaje sau negocieri pe stradă. Plătiți numerar șoferului la sosire în EUR, USD, GBP sau EGP."
+                "text": "Da, fiecare tarif este stabilit clar în avans prin site-ul nostru, WhatsApp sau Telegram — fără taxe ascunse, costuri extra pentru bagaje sau negocieri pe stradă. Plătiți numerar șoferului la sosire în EUR, USD, GBP sau EGP."
               }
             },
             {
@@ -352,6 +376,14 @@
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Da. Puteți alege între Sedan cu aer condiționat (până la 3 pasageri), MPV de Familie spațios cu 7 locuri (până la 6 pasageri) sau Microbuz Toyota HiAce (până la 12 pasageri) pentru grupuri și bagaje voluminoase. Scaunele pentru copii sunt oferite gratuit la cerere."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are Jo Taxi Hurghada o aplicație mobilă?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Nu. Jo Taxi Hurghada nu are o aplicație mobilă pentru iOS sau Android — nu trebuie să descărcați nimic. Toate rezervările se fac exclusiv prin site-ul nostru oficial (www.jo-taxi.com), pe WhatsApp (+20 11 13400175) sau pe Telegram (+20 11 13400175), cu confirmare rapidă a prețului fix."
               }
             }
           ]
@@ -931,13 +963,13 @@
         <div class="section-header section-header-center">
           <span class="eyebrow">3 Pași Simpli</span>
           <h2 id="steps-heading" class="section-title">Rezervă-ți taxiul în Hurghada în mai puțin de 60 de secunde</h2>
-          <p class="section-subtitle">Fără conturi complicate sau aplicații de instalat. Trimite un mesaj pe WhatsApp și echipa noastră locală se ocupă de tot.</p>
+          <p class="section-subtitle">Jo Taxi nu are aplicație mobilă și nu necesită cont. Rezervă direct prin site-ul nostru, WhatsApp sau Telegram și echipa noastră locală se ocupă de tot.</p>
         </div>
         <div class="steps-grid">
           <article class="step-card">
             <div class="step-number">01</div>
-            <h3>Trimite detaliile pe WhatsApp</h3>
-            <p>Trimite locul preluării (sau numărul zborului HRG), hotelul, data, ora și numărul de pasageri pe WhatsApp la +20 11 13400175.</p>
+            <h3>Rezervă prin Site, WhatsApp sau Telegram</h3>
+            <p>Completează formularul de pe site sau trimite locul preluării (sau numărul zborului HRG), hotelul, data, ora și numărul de pasageri pe WhatsApp sau Telegram la +20 11 13400175.</p>
           </article>
           <article class="step-card">
             <div class="step-number">02</div>
@@ -1038,7 +1070,7 @@
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>Cum rezerv un transfer de la Aeroportul Hurghada (HRG) cu Jo Taxi?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
-            <div class="faq-answer">Scrieți-ne direct pe WhatsApp la <strong>+20 11 13400175</strong> sau completați formularul rapid din partea de sus a paginii. Trimiteți numărul zborului, ora sosirii, hotelul și numărul de pasageri — primiți confirmarea și tariful fix în câteva minute.</div>
+            <div class="faq-answer">Jo Taxi Hurghada nu are o aplicație mobilă — completați formularul rapid din partea de sus a site-ului sau scrieți-ne direct pe <strong>WhatsApp</strong> ori <strong>Telegram</strong> la <strong>+20 11 13400175</strong>. Trimiteți numărul zborului, ora sosirii, hotelul și numărul de pasageri — primiți confirmarea și tariful fix în câteva minute.</div>
           </details>
           <details class="faq-item">
             <summary>Ce se întâmplă dacă zborul meu spre Hurghada are întârziere?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
@@ -1046,7 +1078,7 @@
           </details>
           <details class="faq-item">
             <summary>Prețurile Jo Taxi sunt fixe și ce valute acceptați?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
-            <div class="faq-answer">Da, fiecare tarif este stabilit clar în avans pe WhatsApp — fără taxe ascunse, costuri extra pentru bagaje sau negocieri pe stradă. Plătiți numerar șoferului la sosire în EUR, USD, GBP sau EGP.</div>
+            <div class="faq-answer">Da, fiecare tarif este stabilit clar în avans prin site-ul nostru, WhatsApp sau Telegram — fără taxe ascunse, costuri extra pentru bagaje sau negocieri pe stradă. Plătiți numerar șoferului la sosire în EUR, USD, GBP sau EGP.</div>
           </details>
           <details class="faq-item">
             <summary>Ce stațiuni și zone din jurul Hurghadei acoperiți?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
@@ -1059,6 +1091,10 @@
           <details class="faq-item">
             <summary>Ce tipuri de mașini aveți și oferiți scaune pentru copii?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
             <div class="faq-answer">Da. Puteți alege între <strong>Sedan</strong> cu aer condiționat (până la 3 pasageri), <strong>MPV de Familie</strong> spațios cu 7 locuri (până la 6 pasageri) sau <strong>Microbuz Toyota HiAce</strong> (până la 12 pasageri) pentru grupuri și bagaje voluminoase. Scaunele pentru copii sunt oferite gratuit la cerere.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Are Jo Taxi Hurghada o aplicație mobilă?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+            <div class="faq-answer">Nu. Jo Taxi Hurghada <strong>nu</strong> are o aplicație mobilă pentru iOS sau Android — nu trebuie să descărcați nimic. Toate rezervările se fac exclusiv prin site-ul nostru oficial (<strong>www.jo-taxi.com</strong>), pe <strong>WhatsApp (+20 11 13400175)</strong> sau pe <strong>Telegram (+20 11 13400175)</strong>, cu confirmare rapidă a prețului fix.</div>
           </details>
         </div>
       </div>

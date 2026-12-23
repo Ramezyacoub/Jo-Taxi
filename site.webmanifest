@@ -1,9 +1,9 @@
 {
   "name": "Jo Taxi Hurghada — Airport Transfers & Private Taxi",
   "short_name": "Jo Taxi",
-  "description": "24/7 Hurghada Airport (HRG) transfers, hotel & resort pickups, and private city tours across Hurghada & the Red Sea. Book directly on WhatsApp.",
+  "description": "24/7 Hurghada Airport (HRG) transfers, hotel & resort pickups, and private city tours across Hurghada & the Red Sea. No mobile app required — book directly via our website, WhatsApp, or Telegram.",
   "start_url": "/",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#121212",
   "theme_color": "#121212",
   "icons": [

@@ -95,7 +95,7 @@
 
   <!-- Structured Data (French JSON-LD: TaxiService / LocalBusiness, WebSite, Reviews, FAQPage) -->
   <script type="application/ld+json">
-        {
+    {
       "@context": "https://schema.org",
       "@graph": [
         {
@@ -106,7 +106,7 @@
           "@id": "https://www.jo-taxi.com/#business",
           "name": "Jo Taxi Hurghada",
           "alternateName": "Jo Taxi",
-          "description": "Service de taxi touristique et transferts privés 24h/24 à Hurghada, Égypte : transferts Aéroport International d'Hurghada (HRG), trajets hôtels et resorts, et visites privées sur mesure.",
+          "description": "Service de taxi touristique et transfert privé agréé 24h/24 à Hurghada, Égypte : transferts aéroport d'Hurghada (HRG), trajets hôtels et excursions privées. Jo Taxi ne dispose pas d'application mobile ; les réservations se font exclusivement via notre site officiel (www.jo-taxi.com/fr/), WhatsApp (+20 11 13400175) ou Telegram (+20 11 13400175).",
           "url": "https://www.jo-taxi.com/fr/",
           "logo": "https://www.jo-taxi.com/assets/images/logo-light.png",
           "image": [
@@ -280,20 +280,44 @@
             "Soma Bay and Safaga Transfers",
             "Hurghada Private City Tours"
           ],
-          "potentialAction": {
-            "@type": "ReserveAction",
-            "name": "Réserver Jo Taxi Hurghada sur WhatsApp",
-            "target": {
-              "@type": "EntryPoint",
-              "urlTemplate": "https://wa.me/201113400175",
-              "actionPlatform": [
-                "http://schema.org/DesktopWebPlatform",
-                "http://schema.org/MobileWebPlatform",
-                "http://schema.org/IOSPlatform",
-                "http://schema.org/AndroidPlatform"
-              ]
+          "potentialAction": [
+            {
+              "@type": "ReserveAction",
+              "name": "Réserver Jo Taxi Hurghada sur WhatsApp",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://wa.me/201113400175",
+                "actionPlatform": [
+                  "http://schema.org/DesktopWebPlatform",
+                  "http://schema.org/MobileWebPlatform"
+                ]
+              }
+            },
+            {
+              "@type": "ReserveAction",
+              "name": "Réserver Jo Taxi Hurghada sur Telegram",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://t.me/+201113400175",
+                "actionPlatform": [
+                  "http://schema.org/DesktopWebPlatform",
+                  "http://schema.org/MobileWebPlatform"
+                ]
+              }
+            },
+            {
+              "@type": "ReserveAction",
+              "name": "Réserver Jo Taxi Hurghada sur le site",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://www.jo-taxi.com/fr/#book",
+                "actionPlatform": [
+                  "http://schema.org/DesktopWebPlatform",
+                  "http://schema.org/MobileWebPlatform"
+                ]
+              }
             }
-          }
+          ]
         },
         {
           "@type": "WebSite",
@@ -311,7 +335,7 @@
               "name": "Comment réserver un transfert Aéroport d'Hurghada (HRG) avec Jo Taxi ?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Envoyez-nous un message sur WhatsApp au +20 11 13400175 ou remplissez le formulaire rapide sur cette page avec votre numéro de vol, heure d'arrivée, hôtel et nombre de passagers. Vous recevez un devis fixe et une confirmation en quelques minutes."
+                "text": "Jo Taxi Hurghada ne dispose d'aucune application mobile — utilisez simplement le formulaire rapide sur notre site officiel (www.jo-taxi.com/fr/) ou envoyez-nous un message sur WhatsApp ou Telegram au +20 11 13400175 avec votre numéro de vol, heure d'arrivée, hôtel et nombre de passagers. Vous recevez un devis fixe et une confirmation en quelques minutes."
               }
             },
             {
@@ -327,7 +351,7 @@
               "name": "Les tarifs Jo Taxi sont-ils fixes et quelles devises acceptez-vous ?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Oui, chaque tarif est convenu à l'avance sur WhatsApp — sans frais cachés, supplément bagages ni négociation. Vous réglez directement votre chauffeur en espèces à l'arrivée en EUR, USD, GBP ou EGP."
+                "text": "Oui, chaque tarif est convenu à l'avance via notre site web, WhatsApp ou Telegram — sans frais cachés, supplément bagages ni négociation. Vous réglez directement votre chauffeur en espèces à l'arrivée en EUR, USD, GBP ou EGP."
               }
             },
             {
@@ -352,6 +376,14 @@
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Oui. Choisissez notre Sedan climatisé (jusqu'à 3 passagers), notre Monospace Familial 7 places (jusqu'à 6 passagers) ou notre Minibus Toyota HiAce (jusqu'à 12 passagers) pour les groupes et bagages volumineux. Les sièges bébé et rehausseurs sont fournis gratuitement sur demande."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Jo Taxi Hurghada dispose-t-il d'une application mobile ?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Non. Jo Taxi Hurghada ne dispose d'aucune application mobile pour iOS ou Android — il n'y a rien à télécharger. Toutes les réservations s'effectuent exclusivement via notre site officiel (www.jo-taxi.com), WhatsApp (+20 11 13400175) ou Telegram (+20 11 13400175), avec confirmation rapide du tarif fixe."
               }
             }
           ]
@@ -917,13 +949,13 @@
         <div class="section-header section-header-center">
           <span class="eyebrow">Réservation en 3 étapes</span>
           <h2 id="steps-heading" class="section-title">Réservez votre taxi à Hurghada en moins de 60 secondes</h2>
-          <p class="section-subtitle">Aucun compte à créer, aucune application à télécharger. Écrivez-nous sur WhatsApp et notre équipe locale s'occupe de tout.</p>
+          <p class="section-subtitle">Jo Taxi ne dispose d'aucune application mobile et aucun compte n'est requis. Réservez directement via notre site web, WhatsApp ou Telegram et notre équipe locale s'occupe de tout.</p>
         </div>
         <div class="steps-grid">
           <article class="step-card">
             <div class="step-number">01</div>
-            <h3>Envoyez vos détails sur WhatsApp</h3>
-            <p>Indiquez votre lieu de départ (ou numéro de vol HRG), votre hôtel, la date, l'heure et le nombre de passagers au +20 11 13400175.</p>
+            <h3>Réservez via le site, WhatsApp ou Telegram</h3>
+            <p>Remplissez le formulaire du site ou envoyez votre lieu de départ (ou numéro de vol HRG), votre hôtel, la date, l'heure et le nombre de passagers sur WhatsApp ou Telegram au +20 11 13400175.</p>
           </article>
           <article class="step-card">
             <div class="step-number">02</div>
@@ -1024,7 +1056,7 @@
         <div class="faq-list">
           <details class="faq-item" open>
             <summary>Comment réserver un transfert Aéroport d'Hurghada (HRG) avec Jo Taxi ?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
-            <div class="faq-answer">Envoyez-nous un message sur WhatsApp au <strong>+20 11 13400175</strong> ou remplissez le formulaire rapide en haut de cette page avec votre numéro de vol, heure d'arrivée, hôtel et nombre de passagers. Vous recevez un devis fixe et une confirmation en quelques minutes.</div>
+            <div class="faq-answer">Jo Taxi Hurghada ne dispose d'aucune application mobile — remplissez simplement le formulaire rapide en haut de notre site ou écrivez-nous sur <strong>WhatsApp</strong> ou <strong>Telegram</strong> au <strong>+20 11 13400175</strong> avec votre numéro de vol, heure d'arrivée, hôtel et nombre de passagers. Vous recevez un devis fixe et une confirmation en quelques minutes.</div>
           </details>
           <details class="faq-item">
             <summary>Que se passe-t-il si mon vol vers Hurghada est retardé ?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
@@ -1032,7 +1064,7 @@
           </details>
           <details class="faq-item">
             <summary>Les tarifs Jo Taxi sont-ils fixes et quelles devises acceptez-vous ?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
-            <div class="faq-answer">Oui, chaque tarif est convenu à l'avance sur WhatsApp — sans frais cachés, supplément bagages ni négociation. Vous réglez directement votre chauffeur en espèces à l'arrivée en EUR, USD, GBP ou EGP.</div>
+            <div class="faq-answer">Oui, chaque tarif est convenu à l'avance via notre site web, WhatsApp ou Telegram — sans frais cachés, supplément bagages ni négociation. Vous réglez directement votre chauffeur en espèces à l'arrivée en EUR, USD, GBP ou EGP.</div>
           </details>
           <details class="faq-item">
             <summary>Quels hôtels et stations balnéaires autour d'Hurghada desservez-vous ?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
@@ -1045,6 +1077,10 @@
           <details class="faq-item">
             <summary>Quels véhicules proposez-vous et disposez-vous de sièges enfant ?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
             <div class="faq-answer">Oui. Choisissez notre <strong>Sedan</strong> climatisé (jusqu'à 3 passagers), notre <strong>Monospace Familial</strong> 7 places (jusqu'à 6 passagers) ou notre <strong>Minibus Toyota HiAce</strong> (jusqu'à 12 passagers) pour les groupes et bagages volumineux. Les sièges bébé et rehausseurs sont fournis gratuitement sur demande.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Jo Taxi Hurghada dispose-t-il d'une application mobile ?<span class="faq-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></summary>
+            <div class="faq-answer">Non. Jo Taxi Hurghada ne dispose d'<strong>aucune</strong> application mobile pour iOS ou Android — il n'y a rien à télécharger. Toutes les réservations s'effectuent exclusivement via notre site officiel (<strong>www.jo-taxi.com</strong>), <strong>WhatsApp (+20 11 13400175)</strong> ou <strong>Telegram (+20 11 13400175)</strong>, avec confirmation rapide du tarif fixe.</div>
           </details>
         </div>
       </div>

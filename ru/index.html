@@ -95,7 +95,7 @@
 
   <!-- Structured Data (Russian JSON-LD: TaxiService / LocalBusiness, WebSite, Reviews, FAQPage) -->
   <script type="application/ld+json">
-        {
+    {
       "@context": "https://schema.org",
       "@graph": [
         {
@@ -106,7 +106,7 @@
           "@id": "https://www.jo-taxi.com/#business",
           "name": "Jo Taxi Хургада",
           "alternateName": "Jo Taxi Hurghada",
-          "description": "Круглосуточное туристическое такси и индивидуальные трансферы в Хургаде, Египет: трансфер аэропорт Хургады (HRG), подача в любой отель и индивидуальные поездки по городу.",
+          "description": "Лицензированное туристическое такси и индивидуальные трансферы 24/7 в Хургаде, Египет: трансферы из аэропорта Хургады (HRG), подача авто в отели и частные экскурсии. У Jo Taxi нет мобильного приложения; бронирование осуществляется исключительно через официальный сайт (www.jo-taxi.com/ru/), WhatsApp (+20 11 13400175) или Telegram (+20 11 13400175).",
           "url": "https://www.jo-taxi.com/ru/",
           "logo": "https://www.jo-taxi.com/assets/images/logo-light.png",
           "image": [
@@ -280,20 +280,44 @@
             "Soma Bay and Safaga Transfers",
             "Hurghada Private City Tours"
           ],
-          "potentialAction": {
-            "@type": "ReserveAction",
-            "name": "Заказать Jo Taxi Хургада в WhatsApp",
-            "target": {
-              "@type": "EntryPoint",
-              "urlTemplate": "https://wa.me/201113400175",
-              "actionPlatform": [
-                "http://schema.org/DesktopWebPlatform",
-                "http://schema.org/MobileWebPlatform",
-                "http://schema.org/IOSPlatform",
-                "http://schema.org/AndroidPlatform"
-              ]
+          "potentialAction": [
+            {
+              "@type": "ReserveAction",
+              "name": "Заказать Jo Taxi Хургада в WhatsApp",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://wa.me/201113400175",
+                "actionPlatform": [
+                  "http://schema.org/DesktopWebPlatform",
+                  "http://schema.org/MobileWebPlatform"
+                ]
+              }
+            },
+            {
+              "@type": "ReserveAction",
+              "name": "Заказать Jo Taxi Хургада в Telegram",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://t.me/+201113400175",
+                "actionPlatform": [
+                  "http://schema.org/DesktopWebPlatform",
+                  "http://schema.org/MobileWebPlatform"
+                ]
+              }
+            },
+            {
+              "@type": "ReserveAction",
+              "name": "Заказать Jo Taxi Хургада на сайте",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://www.jo-taxi.com/ru/#book",
+                "actionPlatform": [
+                  "http://schema.org/DesktopWebPlatform",
+                  "http://schema.org/MobileWebPlatform"
+                ]
+              }
             }
-          }
+          ]
         },
         {
           "@type": "WebSite",
@@ -311,7 +335,7 @@
               "name": "Как заказать трансфер из аэропорта Хургады (HRG) в Jo Taxi?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Просто напишите нам в WhatsApp на номер +20 11 13400175 или заполните форму быстрого бронирования на сайте. Укажите номер рейса, время прилёта, название отеля и количество пассажиров — вы получите точную фиксированную цену и подтверждение за несколько минут."
+                "text": "У Jo Taxi Хургада нет мобильного приложения — просто заполните форму быстрого бронирования на нашем официальном сайте (www.jo-taxi.com/ru/) или напишите нам в WhatsApp или Telegram на номер +20 11 13400175. Укажите номер рейса, время прилёта, отель и количество пассажиров — вы получите точную фиксированную цену и подтверждение за несколько минут."
               }
             },
             {
@@ -327,7 +351,7 @@
               "name": "Цены фиксированные? В какой валюте можно оплатить поездку?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Да, стоимость поездки заранее фиксируется в WhatsApp — без скрытых доплат за багаж и уличного торга. Оплата производится наличными водителю по прибытии в USD, EUR, GBP или египетских фунтах (EGP)."
+                "text": "Да, стоимость поездки заранее фиксируется через наш сайт, WhatsApp или Telegram — без скрытых доплат за багаж и уличного торга. Оплата производится наличными водителю по прибытии в USD, EUR, GBP или египетских фунтах (EGP)."
               }
             },
             {
@@ -352,6 +376,14 @@
               "acceptedAnswer": {
                 "@type": "Answer",
                 "text": "Да. В вашем распоряжении современный Седан (до 3 пассажиров), просторный 7-местный Семейный минивэн (до 6 пассажиров) и микроавтобус Toyota HiAce (до 12 пассажиров) для больших компаний и крупного багажа. Детские кресла предоставляются бесплатно по предварительному запросу."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Есть ли у Jo Taxi Hurghada мобильное приложение?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Нет. У Jo Taxi Hurghada нет мобильного приложения для iOS или Android — скачивать ничего не нужно. Все заказы оформляются исключительно через наш официальный сайт (www.jo-taxi.com), WhatsApp (+20 11 13400175) или Telegram (+20 11 13400175) с мгновенным подтверждением фиксированной цены."
               }
             }
           ]
@@ -1238,15 +1270,15 @@
           <span class="eyebrow">Всего 3 простых шага</span>
           <h2 id="steps-heading" class="section-title">Заказ такси в Хургаде меньше чем за минуту</h2>
           <p class="section-subtitle">
-            Не нужно регистрироваться или устанавливать приложения. Просто напишите нам в WhatsApp, и наша команда всё организует.
+            У Jo Taxi нет мобильного приложения и не требуется регистрация. Закажите поездку напрямую через наш сайт, WhatsApp или Telegram, и наша команда всё организует.
           </p>
         </div>
 
         <div class="steps-grid">
           <article class="step-card">
             <div class="step-number">01</div>
-            <h3>Отправьте детали в WhatsApp</h3>
-            <p>Напишите адрес подачи (или номер рейса HRG), отель, дату, время и количество пассажиров в WhatsApp: +20 11 13400175.</p>
+            <h3>Закажите через сайт, WhatsApp или Telegram</h3>
+            <p>Заполните форму на сайте или отправьте адрес подачи (или номер рейса HRG), отель, дату, время и количество пассажиров в WhatsApp или Telegram: +20 11 13400175.</p>
           </article>
           <article class="step-card">
             <div class="step-number">02</div>
@@ -1477,7 +1509,7 @@
               </span>
             </summary>
             <div class="faq-answer">
-              Просто напишите нам в WhatsApp на номер <strong>+20 11 13400175</strong> или заполните форму быстрого бронирования наверху страницы. Укажите номер рейса, время прилёта, название отеля и количество пассажиров — вы получите точную фиксированную цену и подтверждение за несколько минут.
+              У Jo Taxi нет мобильного приложения — просто заполните форму быстрого бронирования наверху нашего сайта или напишите нам в <strong>WhatsApp</strong> или <strong>Telegram</strong> на номер <strong>+20 11 13400175</strong>. Укажите номер рейса, время прилёта, название отеля и количество пассажиров — вы получите точную фиксированную цену и подтверждение за несколько минут.
             </div>
           </details>
 
@@ -1501,7 +1533,7 @@
               </span>
             </summary>
             <div class="faq-answer">
-              Да, стоимость поездки заранее фиксируется в WhatsApp — без скрытых доплат за багаж и уличного торга. Оплата производится наличными водителю по прибытии в USD, EUR, GBP или египетских фунтах (EGP).
+              Да, стоимость поездки заранее фиксируется через наш сайт, WhatsApp или Telegram — без скрытых доплат за багаж и уличного торга. Оплата производится наличными водителю по прибытии в USD, EUR, GBP или египетских фунтах (EGP).
             </div>
           </details>
 
@@ -1538,6 +1570,17 @@
             </summary>
             <div class="faq-answer">
               Да. В вашем распоряжении современный <strong>Седан</strong> (до 3 пассажиров), просторный 7-местный <strong>Семейный минивэн</strong> (до 6 пассажиров) и микроавтобус <strong>Toyota HiAce</strong> (до 12 пассажиров) для больших компаний и крупного багажа. Детские кресла предоставляются бесплатно по предварительному запросу.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              Есть ли у Jo Taxi Hurghada мобильное приложение?
+              <span class="faq-chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              Нет. У Jo Taxi Hurghada <strong>нет</strong> мобильного приложения для iOS или Android — скачивать ничего не нужно. Все заказы оформляются исключительно через наш официальный сайт (<strong>www.jo-taxi.com</strong>), <strong>WhatsApp (+20 11 13400175)</strong> или <strong>Telegram (+20 11 13400175)</strong> с мгновенным подтверждением фиксированной цены.
             </div>
           </details>
         </div>
