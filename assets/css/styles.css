@@ -18,6 +18,8 @@
   --green: #2eb856;
   --green-hover: #259e48;
   --green-soft: rgba(46, 184, 86, 0.13);
+  --telegram: #229ed9;
+  --telegram-hover: #1a8bc2;
   --teal: #00a896;
   --teal-soft: rgba(0, 168, 150, 0.12);
   --white: #ffffff;
@@ -41,6 +43,7 @@
   --shadow-md: 0 12px 32px rgba(18, 18, 18, 0.08);
   --shadow-lg: 0 24px 60px rgba(18, 18, 18, 0.16);
   --shadow-green: 0 10px 26px rgba(46, 184, 86, 0.34);
+  --shadow-telegram: 0 10px 26px rgba(34, 158, 217, 0.34);
   --shadow-yellow: 0 10px 26px rgba(255, 192, 0, 0.32);
 
   --container: 1220px;
@@ -230,6 +233,17 @@ ul {
 .btn-whatsapp:hover {
   background: var(--green-hover);
   box-shadow: 0 14px 32px rgba(46, 184, 86, 0.42);
+}
+
+.btn-telegram {
+  background: var(--telegram);
+  color: var(--white);
+  box-shadow: var(--shadow-telegram);
+}
+
+.btn-telegram:hover {
+  background: var(--telegram-hover);
+  box-shadow: 0 14px 32px rgba(34, 158, 217, 0.44);
 }
 
 .btn-yellow {
@@ -781,8 +795,33 @@ ul {
 .hero-cta-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
   margin-bottom: 20px;
+}
+
+@media (max-width: 767px) {
+  .hero-cta-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+  }
+
+  .hero-cta-group .btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 11px 10px;
+    gap: 6px;
+    font-size: 0.82rem;
+    line-height: 1.2;
+    border-radius: var(--radius-pill);
+  }
+
+  .hero-cta-group .btn svg {
+    width: 17px;
+    height: 17px;
+  }
 }
 
 @media (min-width: 768px) {
@@ -2354,20 +2393,6 @@ ul {
     padding-inline: 12px;
   }
 
-  .hero-cta-group {
-    flex-direction: column;
-  }
-
-  .hero-cta-group .btn {
-    width: 100%;
-    min-height: 48px;
-    padding: 13px 18px;
-    font-size: 0.94rem;
-    white-space: normal;
-    text-align: center;
-    line-height: 1.25;
-  }
-
   /* Prevent long multilingual button text from overflowing narrow cards */
   .btn-full,
   .btn-lg {
@@ -2379,6 +2404,13 @@ ul {
     min-height: 46px;
   }
 
+  .hero-cta-group .btn {
+    padding: 11px 10px;
+    font-size: 0.82rem;
+    min-height: 48px;
+    line-height: 1.2;
+  }
+
   .cta-social-row .btn {
     padding: 10px 12px;
     font-size: 0.84rem;
@@ -2386,6 +2418,20 @@ ul {
 }
 
 @media (max-width: 400px) {
+  .hero-cta-group {
+    gap: 8px;
+  }
+
+  .hero-cta-group .btn {
+    padding: 10px 8px;
+    font-size: 0.77rem;
+    gap: 5px;
+  }
+
+  .hero-cta-group .btn svg {
+    width: 15px;
+    height: 15px;
+  }
   .brand-logo img {
     height: 28px;
   }
